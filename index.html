@@ -118,6 +118,44 @@ h3{font-size:19px;margin:28px 0 10px;text-align:left}
 @media(max-width:520px){.hud{grid-template-columns:auto 1fr auto}.cb{grid-column:1/-1;grid-row:2;text-align:center;min-height:0}
   .opt{font-size:16px}.opt.o,.opt.x{min-height:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- 이름 입력 ---------- */
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 14px;font-size:15px;color:var(--mute)}
+.who b{color:var(--ink)}
+.namef{max-width:420px;margin:10px auto 0;display:grid;gap:14px;text-align:left}
+.namef label{display:grid;gap:6px;font-weight:800}
+.namef input,.namef select,.mbox input,.tfil select{font:inherit;font-size:19px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);min-height:50px}
+.namef input:focus,.namef select:focus,.mbox input:focus{border-color:var(--acc);outline:none}
+.namef .warn{margin:0;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.5;color:var(--ink);
+  background:color-mix(in srgb,var(--gold) 16%,var(--card2));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line))}
+.namef .btn{justify-self:stretch}
+.err{color:var(--no);font-weight:700;margin:0;min-height:1em;font-size:15px}
+.sent{color:var(--mute);font-size:14px;margin:4px 0 0}
+/* ---------- 선생님 ---------- */
+.foot{display:flex;justify-content:center;padding:26px 0 10px}
+.tbtn{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;opacity:.75}
+.tbtn:hover{opacity:1;color:var(--ink)}
+body[data-view=play] .foot{display:none}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:16px}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(340px,100%);display:grid;gap:10px;text-align:center}
+.mbox h3{margin:0}.mbox p{margin:0;color:var(--mute)}
+.mbox input{text-align:center;letter-spacing:.4em}
+.mbox .row{gap:10px;margin-top:6px}
+body[data-view=teacher] #hero{display:none}
+.tv h2{margin:0}
+.tv .row{gap:8px;flex-wrap:wrap}
+.tfil{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px}
+.tfil label{display:flex;align-items:center;gap:8px;font-weight:800}
+.tfil select{font-size:16px;min-height:42px;padding:6px 10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:2px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:38px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:var(--btnink)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.rank{width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap}
+.rank th{background:var(--card2);color:var(--mute);font-size:13px;text-align:left;padding:10px 12px;position:sticky;top:0}
+.rank td{padding:10px 12px;border-top:1px solid var(--line)}
+.rank td:first-child{font-size:18px;text-align:center;width:3em}
+.rank .num{font-weight:850;color:var(--acc);font-variant-numeric:tabular-nums}
+.rank tr.top td{background:color-mix(in srgb,var(--gold) 8%,transparent)}
 
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
@@ -264,6 +302,13 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const KEY='quizgame-'+G.id;
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 S.stars=S.stars||{};S.best=S.best||{};if(S.sound===undefined)S.sound=true;
+/* 학생 정보(반·닉네임)와 기기 번호는 모든 게임이 함께 쓴다 */
+const PKEY='quizgame-profile';let P={};try{P=JSON.parse(localStorage.getItem(PKEY))||{}}catch(e){}
+if(!P.dev){P.dev=Math.random().toString(36).slice(2,12)}
+P.queue=P.queue||[];
+const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};saveP();
+const RANK_URL='https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec'.indexOf('%%')===0?'':'https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec';
+const TEACHER_PIN='1204';
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const QS=G.Q.map((r,i)=>({id:i,s:r[0],q:r[1],o:r[2]||['O','X'],ox:!r[2],a:r[3],e:r[4]}));
 const NS=G.stages.length;
@@ -294,8 +339,10 @@ function bindSound(){const b=$('#snd');if(b)b.onclick=()=>{S.sound=!S.sound;pers
 
 /* ---------- 타이틀 ---------- */
 function title(){
-  stopTimer();setView('title');hero(totalStars()/maxStars());
+  stopTimer();if(!P.name){nameForm();return}
+  setView('title');hero(totalStars()/maxStars());
   app.innerHTML=`<section class="panel center">
+    <div class="who"><span>👤 ${esc(P.cls)} · <b>${esc(P.name)}</b></span><button class="ghost sm" id="rename">이름 바꾸기</button></div>
     <p class="kicker">${esc(G.kicker)}</p>
     <h1>${esc(G.title)}</h1>
     <p class="lead">${esc(G.story)}</p>
@@ -314,7 +361,46 @@ function title(){
     <div class="row c">${soundBtn()}</div>
   </section>`;
   $('#go').onclick=()=>{sfx.click();map()};$('#rush').onclick=()=>{sfx.click();startRush()};$('#boss').onclick=()=>{sfx.click();startBoss()};bindSound();
+  $('#rename').onclick=()=>{sfx.click();nameForm()};
 }
+
+/* ---------- 처음 들어올 때: 반과 닉네임 ---------- */
+function nameForm(){
+  stopTimer();setView('name');hero(0);
+  const opts=['1반','2반','3반','4반','5반','6반','7반','8반','9반','10반','11반','12반','13반','14반','15반'];
+  app.innerHTML=`<section class="panel center">
+    <p class="kicker">${esc(G.kicker)}</p>
+    <h2>반갑습니다! 누구인가요?</h2>
+    <form class="namef" id="nf" autocomplete="off">
+      <label>반<select id="ncls">${opts.map(o=>`<option ${o===P.cls?'selected':''}>${o}</option>`).join('')}</select></label>
+      <label>닉네임<input id="nname" maxlength="10" placeholder="예: 12 번개" value="${esc(P.name||'')}"></label>
+      <p class="warn">⚠ <b>실명(진짜 이름)은 쓰지 마세요.</b> 선생님이 알아볼 수 있게 <b>번호 + 별명</b>으로 적어 주세요. 예: <b>12 번개</b></p>
+      <p class="err" id="nerr" role="alert"></p>
+      <button class="btn big">시작하기 →</button>
+    </form>
+    <p class="meta">게임이 끝나면 점수가 선생님께 자동으로 전달돼요.</p>
+  </section>`;
+  const inp=$('#nname');inp.focus();
+  $('#nf').onsubmit=e=>{e.preventDefault();
+    const nm=inp.value.replace(/[<>=+@\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim();
+    if(nm.length<2){$('#nerr').textContent='닉네임을 2글자 이상 적어 주세요.';inp.focus();return}
+    P.cls=$('#ncls').value;P.name=nm.slice(0,10);saveP();sfx.click();title()};
+}
+
+/* ---------- 점수 자동 전송 ---------- */
+function flushQueue(){
+  if(!RANK_URL||!P.queue.length||!navigator.onLine)return Promise.resolve(false);
+  const item=P.queue[0];
+  return fetch(RANK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item)})
+    .then(()=>{P.queue.shift();saveP();return P.queue.length?new Promise(r=>setTimeout(r,9000)).then(flushQueue):true})
+    .catch(()=>false);
+}
+function submitScore(rec){
+  if(!RANK_URL)return Promise.resolve(false);
+  P.queue.push(rec);if(P.queue.length>30)P.queue=P.queue.slice(-30);saveP();
+  return flushQueue();
+}
+window.addEventListener('online',()=>flushQueue());
 
 /* ---------- 스테이지 지도 ---------- */
 function map(){
@@ -337,7 +423,7 @@ let R=null,tick=null;
 function prep(q){if(q.ox)return{...q,oo:q.o,aa:q.a};const ord=shuf(q.o.map((_,i)=>i));return{...q,oo:ord.map(i=>q.o[i]),aa:ord.indexOf(q.a)}}
 function begin(mode,list,opt){
   R={mode,list:list.map(prep),idx:0,hearts:opt.hearts,maxH:opt.hearts,score:0,combo:0,maxCombo:0,res:[],per:opt.per,
-     left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false};
+     left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false,start:Date.now()};
   setView('play');drawPlay();ask();if(mode==='rush')startTimer();
 }
 function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
@@ -452,6 +538,7 @@ function finish(){
     <p class="kicker">${esc(R.label)}</p><h2>${esc(ttl)}</h2>
     ${R.mode==='stage'?`<div class="bigstars">${starStr(stars)}</div>`:''}
     <div class="big">${R.score}<small>점</small></div>${rec?'<p class="rec">🏆 최고 기록 경신!</p>':''}
+    ${R.mode!=='retry'&&RANK_URL?'<p class="sent" id="sent">📤 선생님께 기록을 보내는 중…</p>':''}
     <div class="stats"><div><b>${ok}/${done.length}</b><span>맞힌 문제</span></div><div><b>${Math.round(acc*100)}%</b><span>정답률</span></div><div><b>${R.maxCombo}</b><span>최대 콤보</span></div></div>
     <div class="menu">
       ${wrong.length?`<button class="btn" id="rw">틀린 ${wrong.length}문제 다시 풀기</button>`:''}
@@ -463,6 +550,10 @@ function finish(){
       <p>정답: <strong>${esc(r.q.oo[r.q.aa])}</strong>${r.pick>=0?' · 내 답: '+esc(r.q.oo[r.pick]):' · 시간 초과'}</p><p class="ex">${esc(r.q.e)}</p></div>`).join('')}</div>`:''}
   </section>`;
   hero(R.mode==='stage'?stars/3:acc);
+  if(R.mode!=='retry'&&RANK_URL){
+    submitScore({game:G.id,title:G.title,mode:key,cls:P.cls,name:P.name,dev:P.dev,score:R.score,ok,n:done.length,combo:R.maxCombo,sec:Math.round((Date.now()-R.start)/1000)})
+      .then(sent=>{const el=$('#sent');if(el)el.textContent=sent?'📤 선생님께 기록을 보냈어요':'📥 인터넷이 연결되면 자동으로 보낼게요'});
+  }
   const m=R.mode,st=R.stage,ids=wrong.map(r=>r.q.id);
   if(ids.length)$('#rw').onclick=()=>{sfx.click();startRetry(ids)};
   $('#again').onclick=()=>{sfx.click();m==='stage'?startStage(st):m==='boss'?startBoss():m==='rush'?startRush():startRetry(ids.length?ids:R.list.map(q=>q.id))};
@@ -479,6 +570,68 @@ document.addEventListener('keydown',e=>{
   const n=+e.key;if(n>=1&&n<=q.oo.length)answer(n-1);
 });
 document.addEventListener('visibilitychange',()=>{});
+
+/* ---------- 선생님: 비밀번호 1204 → 랭킹 ---------- */
+const foot=document.createElement('footer');foot.className='foot';
+foot.innerHTML='<button class="tbtn" id="teacher">👩‍🏫 선생님</button>';
+(document.querySelector('.wrap')||document.body).appendChild(foot);
+$('#teacher').onclick=()=>{if(document.body.dataset.view==='play')return;pinAsk()};
+function pinAsk(){
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<form class="mbox" id="pf"><h3>선생님 확인</h3><p>비밀번호를 입력하세요</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><p class="err" id="perr" role="alert"></p>
+    <div class="row c"><button type="button" class="ghost" id="pc">취소</button><button class="btn">확인</button></div></form>`;
+  document.body.appendChild(d);const close=()=>d.remove();
+  d.onclick=e=>{if(e.target===d)close()};$('#pc').onclick=close;$('#pin').focus();
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('#pf').onsubmit=e=>{e.preventDefault();if($('#pin').value===TEACHER_PIN){close();teacher()}else{$('#perr').textContent='비밀번호가 틀렸어요.';$('#pin').select()}};
+}
+let TV={rows:null,tab:'total',cls:'전체'};
+function fmtT(t){const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function teacher(){
+  stopTimer();setView('teacher');
+  app.innerHTML=`<section class="panel tv"><div class="row sb"><h2>🏆 ${esc(G.title)} 랭킹</h2><div class="row"><button class="ghost sm" id="tr">↻ 새로고침</button><button class="ghost sm" id="tx">나가기</button></div></div>
+    <div id="tbody"><p class="meta">불러오는 중…</p></div></section>`;
+  $('#tx').onclick=()=>{TV.rows=null;title()};$('#tr').onclick=()=>{TV.rows=null;teacher()};
+  if(!RANK_URL){$('#tbody').innerHTML='<p class="meta">아직 점수를 모을 구글 시트가 연결되지 않았어요.</p>';return}
+  if(TV.rows){drawRank();return}
+  fetch(RANK_URL+'?pin='+encodeURIComponent(TEACHER_PIN)+'&game='+encodeURIComponent(G.id)+'&title='+encodeURIComponent(G.title)+'&t='+Date.now())
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw 0;TV.rows=j.rows;drawRank()})
+    .catch(()=>{const b=$('#tbody');if(b)b.innerHTML='<p class="meta">기록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</p>'});
+}
+function drawRank(){
+  const rows=TV.rows,classes=['전체',...[...new Set(rows.map(r=>r.cls))].sort((a,b)=>parseInt(a)-parseInt(b))];
+  if(!classes.includes(TV.cls))TV.cls='전체';
+  const tabs=[['total','⭐ 스테이지 합계'],['rush','⏱ 타임어택'],['boss',G.bossIcon+' 보스전'],...G.stages.map((s,i)=>['s'+i,s.icon+' '+(i+1)])];
+  const pool=rows.filter(r=>TV.cls==='전체'||r.cls===TV.cls);
+  const who=r=>r.cls+'\u0001'+r.name;
+  let list;
+  if(TV.tab==='total'){
+    const best={};pool.filter(r=>/^s\d+$/.test(r.mode)).forEach(r=>{const k=who(r);best[k]=best[k]||{cls:r.cls,name:r.name,m:{},t:0,plays:0};
+      const b=best[k];b.plays++;b.m[r.mode]=Math.max(b.m[r.mode]||0,r.score);b.t=Math.max(b.t,r.t)});
+    list=Object.values(best).map(b=>({cls:b.cls,name:b.name,score:Object.values(b.m).reduce((a,c)=>a+c,0),info:`${Object.keys(b.m).length}/${NS} 스테이지`,plays:b.plays,t:b.t}));
+  }else{
+    const best={};pool.filter(r=>r.mode===TV.tab).forEach(r=>{const k=who(r),b=best[k];
+      if(!b)best[k]={...r,plays:1};else{b.plays++;if(r.score>b.score)Object.assign(b,{...r,plays:b.plays})}});
+    list=Object.values(best).map(b=>({cls:b.cls,name:b.name,score:b.score,info:`${b.ok}/${b.n} 정답`,plays:b.plays,t:b.t}));
+  }
+  list.sort((a,b)=>b.score-a.score||a.t-b.t);
+  let rank=0,prev=null;list.forEach((r,i)=>{if(r.score!==prev){rank=i+1;prev=r.score}r.rank=rank});
+  const medal=n=>n===1?'🥇':n===2?'🥈':n===3?'🥉':n;
+  $('#tbody').innerHTML=`
+    <div class="tfil"><label>반 <select id="tcls">${classes.map(c=>`<option ${c===TV.cls?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+      <span class="meta">학생 ${new Set(pool.map(who)).size}명 · 기록 ${pool.length}개</span></div>
+    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="tab ${k===TV.tab?'on':''}" data-k="${k}" title="${k[0]==='s'&&k!=='s'?esc(G.stages[+k.slice(1)]?.name||''):''}">${esc(l)}</button>`).join('')}</div>
+    ${TV.tab[0]==='s'&&TV.tab.length<4?`<p class="meta">STAGE ${+TV.tab.slice(1)+1}. ${esc(G.stages[+TV.tab.slice(1)].name)}</p>`:''}
+    ${list.length?`<div class="tscroll"><table class="rank"><thead><tr><th>순위</th><th>반</th><th>닉네임</th><th>점수</th><th>기록</th><th>도전</th><th>마지막</th></tr></thead><tbody>
+      ${list.map(r=>`<tr class="${r.rank<=3?'top':''}"><td>${medal(r.rank)}</td><td>${esc(r.cls)}</td><td><b>${esc(r.name)}</b></td><td class="num">${r.score.toLocaleString()}</td><td>${esc(r.info)}</td><td>${r.plays}회</td><td>${fmtT(r.t)}</td></tr>`).join('')}
+    </tbody></table></div>`:'<p class="meta">아직 기록이 없어요.</p>'}
+    <p class="meta">학생마다 가장 높은 점수로 순위를 매겨요. 이상한 기록은 구글 시트에서 그 줄을 지우면 사라져요.</p>`;
+  $('#tcls').onchange=e=>{TV.cls=e.target.value;drawRank()};
+  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.k;drawRank()});
+}
+
+flushQueue();
 title();
 })();
 
