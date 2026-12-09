@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우주 탐사 대작전 · 별과 우주 퀴즈 게임</title>
+<meta name="description" content="중2 과학 Ⅷ. 별과 우주 단원 복습 퀴즈 게임">
+<meta name="theme-color" content="#060819">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:dark;--bg:#060819;--bg2:#1d1652;--sky:radial-gradient(120% 140% at 80% 20%,#2a1d6e,#0a0b26 60%,#05061a);--card:#100f30;--card2:#191746;--line:#302b70;
+  --ink:#f1efff;--mute:#aeaad8;--acc:#7cf0ff;--acc2:#c7a2ff;--btnink:#031a1f;--ok:#43e39a;--no:#ff5f86;--gold:#ffd666}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;
+  background:radial-gradient(1200px 600px at 50% -10%,var(--bg2),transparent 70%),var(--bg);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:12px max(4vw,14px) 48px}
+#hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--sky);margin-bottom:16px;transition:height .4s}
+#hero svg{display:block;width:100%;height:100%}
+body[data-view=title] #hero{height:clamp(170px,30vw,260px)}
+body[data-view=map] #hero,body[data-view=result] #hero{height:clamp(120px,20vw,170px)}
+body[data-view=play] #hero{height:clamp(84px,13vw,120px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,34px);box-shadow:0 20px 50px -30px #000}
+.center{text-align:center}
+.kicker{margin:0 0 6px;color:var(--acc2);font-weight:800;letter-spacing:.04em;font-size:14px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:0 0 12px;font-weight:900;letter-spacing:-.02em;text-wrap:balance;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2;margin:4px 0 16px;font-weight:850;text-wrap:balance}
+h3{font-size:19px;margin:28px 0 10px;text-align:left}
+.lead{color:var(--mute);margin:0 auto 22px;max-width:30em}
+.meta{color:var(--mute);font-size:14px;margin:18px 0 8px}
+.menu{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.c{justify-content:center}.row.sb{justify-content:space-between}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:12px 20px;border-radius:16px;border:0;
+  background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 75%,#000));color:var(--btnink);font-weight:850;font-size:18px;
+  box-shadow:0 5px 0 color-mix(in srgb,var(--acc) 50%,#000),0 12px 24px -10px var(--acc);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--acc) 50%,#000)}
+.btn.big{font-size:22px;min-height:64px}
+.btn.alt{background:linear-gradient(180deg,var(--card2),var(--card));color:var(--ink);border:2px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.alt:active{box-shadow:0 1px 0 var(--line)}
+.btn small{font-size:13px;font-weight:600;color:var(--mute)}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--ink);font-weight:700;min-height:44px}
+.ghost.sm{font-size:14px;min-height:40px;padding:6px 12px}
+.ghost:hover{border-color:var(--acc2)}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--acc)}
+.how{max-width:480px;margin:16px auto 6px;text-align:left;background:var(--card2);border-radius:14px;padding:10px 16px;font-size:15px;color:var(--mute)}
+.how summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.how ul{margin:8px 0 4px;padding-left:18px}.how b{color:var(--ink)}
+.stars i{font-style:normal;color:var(--line);font-size:18px;letter-spacing:1px}.stars i.on{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+/* 지도 */
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;counter-reset:n}
+.node{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:4px;align-items:center;text-align:left;
+  padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--card2);transition:transform .12s,border-color .12s}
+.node:hover{transform:translateY(-2px);border-color:var(--acc2)}
+.node .ico{grid-row:1/3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--bg2)}
+.node .nm{font-weight:800;line-height:1.25}.node .nm small{display:block;font-size:12px;color:var(--acc2);letter-spacing:.06em}
+.node .stars{grid-column:2}.node .bs{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.node.clear{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.bossli{grid-column:1/-1}
+.node.boss{background:linear-gradient(120deg,color-mix(in srgb,var(--no) 30%,var(--card2)),var(--card2));border-color:color-mix(in srgb,var(--no) 60%,var(--line))}
+.node.boss .ico{background:color-mix(in srgb,var(--no) 35%,var(--bg2))}
+/* 플레이 */
+.hud{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;margin-bottom:10px}
+.hearts i{font-style:normal;font-size:26px;color:var(--line);margin-right:2px;transition:transform .2s}
+.hearts i.on{color:var(--no);text-shadow:0 0 12px var(--no)}
+.rushlbl{font-weight:800;color:var(--acc)}
+.sc{position:relative;text-align:center;line-height:1}.sc small{display:block;font-size:11px;color:var(--mute);letter-spacing:.1em}.sc b{font-size:26px;font-variant-numeric:tabular-nums}
+.pop{position:absolute;left:50%;top:-6px;transform:translateX(-50%);color:var(--acc);font-weight:900;font-size:20px;animation:pop .9s ease-out forwards;pointer-events:none;white-space:nowrap}
+@keyframes pop{to{transform:translate(-50%,-34px);opacity:0}}
+.cb{font-weight:900;color:var(--acc2);font-size:14px;text-align:right;min-width:84px}.cb b{font-size:24px}
+.cb.hot{color:var(--acc);animation:hot .6s infinite alternate}@keyframes hot{to{text-shadow:0 0 14px var(--acc)}}
+.tbar{position:relative;height:14px;border-radius:7px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.tbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .1s linear}
+.tbar i.low{background:var(--no)}
+.tbar span{position:absolute;right:8px;top:-1px;font-size:11px;font-weight:800;color:var(--ink);text-shadow:0 0 3px #000}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0 12px;min-height:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.ok{background:var(--ok)}.dots i.no{background:var(--no)}
+.dots i.cur{outline:2px solid var(--acc);outline-offset:2px}
+.rushc{font-weight:800;color:var(--mute);font-size:14px}
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,30px)}
+.qcard.in{animation:in .35s ease-out}@keyframes in{from{transform:translateY(10px);opacity:0}}
+.qcard.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.tagrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.tag{font-size:14px;font-weight:800;color:var(--acc2);background:var(--card2);padding:4px 12px;border-radius:999px}
+.qn{font-size:14px;font-weight:800;color:var(--mute);white-space:nowrap}
+.q{font-size:clamp(20px,3vw,25px);font-weight:800;line-height:1.45;margin:4px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:58px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card2);font-size:17px;font-weight:600;
+  transition:transform .08s,border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--acc2);transform:translateY(-1px)}
+.opt .n{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);font-weight:900;color:var(--acc2)}
+.opts.ox{grid-template-columns:1fr 1fr}
+.opt.o,.opt.x{justify-content:center;font-size:44px;font-weight:900;min-height:96px}
+.opt.o{color:var(--acc2)}.opt.x{color:var(--no)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card2))}
+.opt.wrong{border-color:var(--no);background:color-mix(in srgb,var(--no) 22%,var(--card2))}
+.opt:disabled{cursor:default}.opt:disabled:not(.right):not(.wrong){opacity:.55}
+.fb{margin-top:16px;padding:16px;border-radius:16px;background:color-mix(in srgb,var(--ok) 14%,var(--card2));border:2px solid color-mix(in srgb,var(--ok) 60%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--no) 14%,var(--card2));border-color:color-mix(in srgb,var(--no) 60%,transparent)}
+.fb b{display:block;font-size:19px;margin-bottom:4px}.fb u{text-decoration-color:var(--acc);text-underline-offset:4px}
+.fb p{margin:0 0 14px;color:var(--ink);opacity:.92}
+.fb .btn{width:100%}
+.flash{margin-top:14px;text-align:center;font-weight:900;font-size:20px;color:var(--ok)}.flash.bad{color:var(--no)}
+.burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.burst i{position:absolute;width:9px;height:9px;border-radius:2px;background:hsl(var(--h) 95% 62%);animation:bst .85s ease-out forwards}
+@keyframes bst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+/* 결과 */
+.bigstars .stars i{font-size:46px}
+.big{font-size:clamp(48px,10vw,76px);font-weight:900;line-height:1;margin:8px 0;color:var(--acc)}.big small{font-size:22px;margin-left:4px}
+.rec{color:var(--gold);font-weight:900;margin:4px 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 22px}
+.stats div{background:var(--card2);border-radius:14px;padding:12px 6px}.stats b{display:block;font-size:22px}.stats span{font-size:13px;color:var(--mute)}
+.rev{display:grid;gap:10px;text-align:left}
+.rev div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px}
+.rev p{margin:6px 0 0;color:var(--mute)}.rev strong{color:var(--ok)}.rev .ex{color:var(--ink);opacity:.85}
+@media(max-width:520px){.hud{grid-template-columns:auto 1fr auto}.cb{grid-column:1/-1;grid-row:2;text-align:center;min-height:0}
+  .opt{font-size:16px}.opt.o,.opt.x{min-height:84px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+#space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
+@keyframes fl{to{transform:scaleX(1.35)}}
+#space.boost .flame{fill:#ffe27a;animation-duration:.07s}
+#space.boost #rocket .body{filter:drop-shadow(0 0 8px #7cf0ff)}
+#space.hit #rocket .ship{animation:wob .5s}
+@keyframes wob{25%{transform:rotate(-14deg)}75%{transform:rotate(10deg)}}
+#space .tw{animation:tw 2.4s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+</style>
+</head>
+<body data-view="title">
+<div class="wrap">
+  <div id="hero" aria-hidden="true">
+    <svg id="space" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid meet" style="overflow:visible">
+      <g id="stars"></g>
+      <g transform="translate(700 100)">
+        <ellipse rx="70" ry="22" fill="#c7a2ff" opacity=".18" transform="rotate(-18)"/>
+        <ellipse rx="44" ry="13" fill="#e0c8ff" opacity=".35" transform="rotate(-18)"/>
+        <circle r="9" fill="#fff6d8"/>
+      </g>
+      <circle cx="38" cy="104" r="34" fill="#2c7be5"/><path d="M14 92c10-6 20 2 26-4s14-2 18 4c-6 10-18 6-24 12s-14 4-20-2z" fill="#3fcf8e"/>
+      <path d="M78 104 H640" stroke="#7cf0ff" stroke-width="2" stroke-dasharray="4 10" opacity=".45"/>
+      <g id="rocket" style="transform:translate(80px,104px)">
+        <g class="ship">
+          <path class="flame" d="M-18 -6 L-40 0 L-18 6z" fill="#ff9d5c"/>
+          <g class="body">
+            <path d="M-18 -10 H14 Q34 0 14 10 H-18z" fill="#eef0ff"/>
+            <circle cx="6" cy="0" r="5" fill="#7cf0ff" stroke="#3a3f88" stroke-width="2"/>
+            <path d="M-18 -10 L-26 -20 L-10 -10z M-18 10 L-26 20 L-10 10z" fill="#ff5f86"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <main id="app"></main>
+</div>
+<script>
+window.GAME={
+id:'stars-and-universe',
+kicker:'중2 과학 Ⅷ. 별과 우주 · 퀴즈 어드벤처',
+title:'우주 탐사 대작전',
+story:'탐사선을 타고 지구를 떠나 먼 우주로! 문제를 맞힐 때마다 탐사선이 앞으로 나아가요. 일곱 개의 관문을 통과해 은하 너머까지 날아가 보세요.',
+bossIcon:'☄️',bossName:'소행성 폭풍 돌파',
+failText:'연료 고갈! 하트가 모두 사라졌어요',clearText:'관문 통과!',perfectText:'완벽한 항해예요!',
+stages:[{icon:'🔭',name:'별까지의 거리'},{icon:'✨',name:'별의 밝기와 등급'},{icon:'🌡️',name:'별의 색과 표면 온도'},{icon:'🌌',name:'우리은하의 구조'},
+  {icon:'☁️',name:'우리은하의 구성 천체'},{icon:'🎈',name:'팽창하는 우주'},{icon:'🚀',name:'우주 탐사'}],
+Q:[
+// 0 별까지의 거리
+[0,'관측자의 위치가 달라질 때 먼 배경에 대하여 가까운 물체의 위치가 다르게 보이는 각도를 무엇이라고 할까?',['시차','연주 시차','등급','파섹'],0,'관측 위치에 따라 가까운 물체의 위치가 다르게 보이는 각도를 시차라고 해요.'],
+[0,'연필 실험에서 팔을 구부렸을 때와 폈을 때 중 시차가 더 크게 나타나는 때는?',['팔을 구부렸을 때','팔을 폈을 때','두 경우가 같다','시차가 생기지 않는다'],0,'팔을 구부리면 연필이 눈에 더 가까워요. 시차는 물체가 가까울수록 커요.'],
+[0,'시차는 관측자와 물체 사이의 거리가 가까울수록 크다.',0,0,'시차는 가까울수록 크고 멀수록 작아요. 이 관계로 별까지의 거리를 알 수 있어요.'],
+[0,'지구에서 6개월 간격으로 별을 관측해 측정한 시차의 1/2을 무엇이라고 할까?',['연주 시차','시차','겉보기 등급','광년'],0,'6개월 간격으로 측정한 시차의 1/2이 연주 시차예요.'],
+[0,'연주 시차가 생기는 까닭은?',['지구가 태양 주위를 공전하기 때문','별이 매우 빠르게 움직이기 때문','달이 지구 주위를 돌기 때문','별빛이 대기에서 꺾이기 때문'],0,'지구가 태양 주위를 1년에 한 바퀴씩 공전하면서 관측 위치가 달라지기 때문에 연주 시차가 나타나요.'],
+[0,'연주 시차가 1″(초)인 별까지의 거리를 무엇이라고 할까?',['1 pc(파섹)','1 광년','1 km','10 pc'],0,'연주 시차가 1″인 별까지의 거리가 1 pc(파섹)이에요.'],
+[0,'1 pc은 약 몇 광년일까?',['약 3.26 광년','약 1 광년','약 10 광년','약 100 광년'],0,'1 pc은 약 3.26 광년이에요. 1 광년은 빛이 1년 동안 이동하는 거리예요.'],
+[0,'연주 시차가 0.5″인 별 A와 0.1″인 별 B 중 지구에서 더 가까운 별은?',['별 A','별 B','두 별의 거리가 같다','연주 시차로는 알 수 없다'],0,'연주 시차가 클수록 가까운 별이에요.'],
+[0,'연주 시차는 주로 아주 멀리 있는 별까지의 거리를 알아낼 때 이용한다.',0,1,'멀리 있는 별은 연주 시차가 너무 작아 측정하기 어려워요. 그래서 비교적 가까운 별의 거리를 구할 때 이용해요.'],
+[0,'1 광년은 빛이 1년 동안 이동하는 거리이다.',0,0,'광년은 빛이 1년 동안 이동하는 거리예요.'],
+[0,'연주 시차를 최초로 측정한 천문학자는?',['베셀','허블','히파르코스','오너스'],0,'베셀은 백조자리 61번 별을 관측해 최초로 연주 시차를 측정했어요. 지구 공전의 중요한 증거가 되었어요.'],
+// 1 별의 밝기와 등급
+[1,'실제 밝기가 같은 별이 지구에서 2배 멀어지면, 우리 눈에 보이는 밝기는?',['1/4배','1/2배','2배','4배'],0,'별빛을 받는 면적이 4배가 되어 같은 면적이 받는 빛은 1/4배가 돼요. 밝기는 거리의 제곱에 반비례해요.'],
+[1,'실제 밝기가 같은 별이 지구에서 3배 멀어지면, 보이는 밝기는?',['1/9배','1/3배','1/6배','3배'],0,'거리가 3배가 되면 빛을 받는 면적은 9배, 보이는 밝기는 1/9배가 돼요.'],
+[1,'히파르코스는 맨눈으로 가장 밝게 보이는 별을 몇 등성으로 정했을까?',['1등성','6등성','0등성','10등성'],0,'가장 밝게 보이는 별을 1등성, 가장 어둡게 보이는 별을 6등성으로 정했어요.'],
+[1,'겉보기 등급이 작은 별일수록?',['우리 눈에 밝게 보인다','우리 눈에 어둡게 보인다','표면 온도가 낮다','지구에서 멀다'],0,'등급의 숫자가 작을수록 밝은 별이에요.'],
+[1,'1등급인 별은 6등급인 별보다 약 몇 배 밝을까?',['약 100배','약 6배','약 5배','약 2.5배'],0,'1등급의 별은 6등급의 별보다 약 100배 밝아요.'],
+[1,'1등급 차이가 나는 두 별의 밝기 차이는 약 몇 배일까?',['약 2.5배','약 100배','약 5배','약 10배'],0,'5등급 차이가 100배이고 등급 간 밝기 차이가 일정하므로, 1등급 차이는 약 2.5배예요.'],
+[1,'다음 중 가장 밝게 보이는 별의 겉보기 등급은?',['-1등급','0등급','1등급','6등급'],0,'1등급보다 밝은 별은 0등급, -1등급처럼 나타내요. 숫자가 작을수록 밝아요.'],
+[1,'별이 모두 10 pc 거리에 있다고 가정했을 때의 밝기를 등급으로 나타낸 것은?',['절대 등급','겉보기 등급','연주 시차','표면 온도'],0,'같은 거리(10 pc)에 놓고 비교해야 별의 실제 밝기를 비교할 수 있어요. 이것이 절대 등급이에요.'],
+[1,'별의 실제 밝기를 비교하려면 무엇을 비교해야 할까?',['절대 등급','겉보기 등급','별의 크기','연주 시차'],0,'겉보기 등급은 거리에 따라 달라지므로 실제 밝기는 절대 등급으로 비교해요.'],
+[1,'겉보기 등급이 절대 등급보다 작은 별은 어디에 있을까?',['10 pc보다 가까이','10 pc보다 멀리','정확히 10 pc에','지구 대기 안에'],0,'10 pc보다 가까우면 실제보다 밝게 보여 겉보기 등급이 절대 등급보다 작아요.'],
+[1,'겉보기 등급과 절대 등급이 같은 별은 몇 pc 거리에 있을까?',['10 pc','1 pc','100 pc','3.26 pc'],0,'절대 등급의 기준 거리가 10 pc이므로, 두 등급이 같은 별은 10 pc 거리에 있어요.'],
+[1,'실제로는 북극성이 시리우스보다 밝지만 밤하늘에서 시리우스가 더 밝게 보이는 까닭은?',['시리우스가 지구에 더 가까이 있어서','시리우스의 표면 온도가 낮아서','북극성이 달에 가려져서','북극성의 절대 등급이 더 커서'],0,'실제로 밝은 별도 멀면 어둡게, 어두운 별도 가까우면 밝게 보여요.'],
+// 2 별의 색과 표면 온도
+[2,'전기난로를 켜면 니크롬선의 색은 온도가 높아지면서 어떻게 변할까?',['붉은색에서 점차 노란색으로','노란색에서 점차 붉은색으로','변하지 않는다','파란색에서 검은색으로'],0,'온도가 낮을 때는 붉은색, 온도가 높아지면 점차 노란색으로 변해요. 별의 색도 온도에 따라 달라져요.'],
+[2,'표면 온도가 높은 별일수록 어떤 색을 띨까?',['파란색','붉은색','노란색','검은색'],0,'표면 온도가 높은 별은 파란색 빛을 더 많이 방출해 파란색을 띠어요.'],
+[2,'표면 온도가 낮은 별이 붉은색을 띠는 까닭은?',['파란색 빛보다 붉은색 빛을 더 많이 방출해서','붉은색 빛을 흡수해서','지구에서 멀어서','성운에 가려져서'],0,'표면 온도가 낮은 별은 붉은색 빛을 더 많이 방출해요.'],
+[2,'오리온자리의 청백색 리겔과 적색 베텔게우스 중 표면 온도가 더 높은 별은?',['리겔','베텔게우스','두 별이 같다','색으로는 알 수 없다'],0,'청백색을 띠는 리겔이 적색을 띠는 베텔게우스보다 표면 온도가 높아요.'],
+[2,'황색 별인 태양의 표면 온도는?',['리겔보다 낮고 베텔게우스보다 높다','리겔보다 높고 베텔게우스보다 낮다','두 별보다 모두 높다','두 별보다 모두 낮다'],0,'청백색 리겔 > 황색 태양 > 적색 베텔게우스 순으로 표면 온도가 높아요.'],
+[2,'청색 별, 황색 별, 적색 별을 표면 온도가 높은 순서대로 나열하면?',['청색 → 황색 → 적색','적색 → 황색 → 청색','황색 → 청색 → 적색','세 별의 온도가 같다'],0,'파란색에 가까울수록 뜨겁고, 붉은색에 가까울수록 표면 온도가 낮아요.'],
+[2,'온도계가 없던 옛날 대장장이들은 쇳덩이의 온도를 무엇으로 짐작했을까?',['쇳덩이의 색','쇳덩이의 무게','두드릴 때 나는 소리','쇳덩이의 냄새'],0,'물체의 온도가 높아질수록 방출하는 빛의 색이 달라지므로 색을 보고 온도를 짐작했어요.'],
+[2,'별의 색은 별의 표면 온도에 따라 달라진다.',0,0,'표면 온도가 높으면 파란색, 낮으면 붉은색을 띠어요.'],
+// 3 우리은하의 구조
+[3,'태양계가 속해 있는 은하는?',['우리은하','안드로메다 은하','외부 은하','구상 성단'],0,'태양계가 속한 은하를 우리은하라고 해요.'],
+[3,'수천억 개의 별이 모여 있는 거대한 천체를 무엇이라고 할까?',['은하','성운','성단','행성'],0,'수천억 개의 많은 별이 모여 있는 거대한 천체를 은하라고 해요.'],
+[3,'밤하늘에 띠 모양으로 보이는 은하수는 무엇일까?',['지구에서 본 우리은하의 일부','외부 은하 하나','하나의 거대한 성운','구름에 반사된 달빛'],0,'은하수는 지구에서 본 우리은하의 일부예요.'],
+[3,'우리은하를 옆에서 보면 어떤 모양일까?',['중심부가 약간 볼록한 원반 모양','완전한 공 모양','가느다란 막대 모양','속이 빈 고리 모양'],0,'옆에서 보면 중심부가 약간 볼록한 원반 모양이에요.'],
+[3,'우리은하를 위에서 보면 어떤 모습일까?',['중심을 가로지르는 막대 구조와 소용돌이 모양의 나선팔','둥근 공 모양','별이 전혀 없는 빈 공간','네모난 격자 모양'],0,'위에서 보면 은하 중심을 가로지르는 막대 모양의 구조와 이를 둘러싼 나선팔이 있어요.'],
+[3,'태양계는 우리은하의 어디에 위치할까?',['중심에서 떨어진 나선팔','은하의 정중앙','은하 바깥','막대 구조의 한가운데'],0,'태양계는 우리은하의 중심에서 떨어진 나선팔에 있어요. 그래서 은하수가 띠 모양으로 보여요.'],
+[3,'북반구에서 여름철 은하수가 겨울철보다 더 뚜렷하고 폭넓게 보이는 까닭은?',['여름철에는 은하 중심부 방향을 바라보기 때문','여름에는 은하수가 지구에 가까워지기 때문','여름에는 별이 더 많이 생기기 때문','겨울에는 태양이 은하수를 가리기 때문'],0,'여름철에는 별이 많이 모인 은하 중심부 방향을 바라보기 때문이에요.'],
+[3,'우리은하 안에서 별들은 모든 방향으로 매우 고르게 분포한다.',0,1,'별들은 원반 모양으로 분포하고, 중심부에 많이 모여 있어서 은하수가 띠 모양으로 보여요.'],
+// 4 우리은하의 구성 천체
+[4,'별과 별 사이의 공간에 분포하는 가스와 티끌을 무엇이라고 할까?',['성간 물질','성단','외부 은하','대기'],0,'별과 별 사이의 가스와 티끌을 성간 물질이라고 해요.'],
+[4,'성간 물질이 많이 모여 있어 구름처럼 뿌옇게 보이는 천체는?',['성운','성단','은하수','행성'],0,'성간 물질이 많이 모여 구름처럼 뿌옇게 보이는 천체를 성운이라고 해요.'],
+[4,'성간 물질이 주변의 별빛에 의해 가열되어 스스로 빛을 내는 성운은?',['방출 성운','반사 성운','암흑 성운','구상 성단'],0,'방출 성운은 스스로 빛을 내며 주로 붉은색이에요.'],
+[4,'성간 물질이 주변의 별빛을 반사하여 밝게 보이는 성운은?',['반사 성운','방출 성운','암흑 성운','산개 성단'],0,'반사 성운은 주변의 별빛을 반사해 밝게 보이며 주로 푸른색이에요.'],
+[4,'성간 물질이 뒤쪽에서 오는 별빛을 가로막아 어둡게 보이는 성운은?',['암흑 성운','방출 성운','반사 성운','구상 성단'],0,'암흑 성운은 뒤쪽 별빛을 가로막아 그 부분에만 별이 없는 것처럼 어둡게 보여요.'],
+[4,'방출 성운은 주로 어떤 색일까?',['붉은색','푸른색','검은색','초록색'],0,'방출 성운은 주로 붉은색, 반사 성운은 주로 푸른색이에요.'],
+[4,'수십~수만 개의 별이 비교적 듬성듬성하게 모여 있고, 파란색 별이 상대적으로 많은 성단은?',['산개 성단','구상 성단','암흑 성운','외부 은하'],0,'산개 성단의 특징이에요.'],
+[4,'수만~수십만 개의 별이 공 모양으로 빽빽하게 모여 있고, 대부분 붉은색 별로 이루어진 성단은?',['구상 성단','산개 성단','반사 성운','방출 성운'],0,'구상 성단의 특징이에요.'],
+[4,'우리은하의 나선팔에 주로 분포하는 천체끼리 묶은 것은?',['성운과 산개 성단','구상 성단과 외부 은하','구상 성단만','외부 은하만'],0,'성운과 산개 성단은 주로 나선팔에, 구상 성단은 주로 은하 중심부나 은하 원반을 둘러싼 구형의 공간에 분포해요.'],
+[4,'구상 성단은 주로 은하 중심부 또는 은하 원반을 둘러싼 구형의 공간에 분포한다.',0,0,'구상 성단은 주로 은하 중심부나 은하 원반을 둘러싼 구형의 공간에 있어요.'],
+// 5 팽창하는 우주
+[5,'우리은하 밖에 있는, 우리은하와 비슷한 규모의 은하를 무엇이라고 할까?',['외부 은하','성단','성운','태양계'],0,'우주에는 우리은하와 비슷한 규모의 외부 은하가 수없이 많아요.'],
+[5,'외부 은하들이 멀어지는 것을 관측해 우주가 팽창한다는 사실을 밝혀낸 천문학자는?',['허블','베셀','히파르코스','옴'],0,'허블은 외부 은하의 존재를 알아냈고, 우주가 팽창한다는 사실도 밝혀냈어요.'],
+[5,'풍선 모형 실험에서 풍선 표면은 무엇에 해당할까?',['우주 공간','은하','별','지구'],0,'풍선 표면은 우주 공간, 붙임딱지는 은하에 해당해요.'],
+[5,'풍선 모형 실험에서 풍선 표면에 붙인 붙임딱지는 무엇에 해당할까?',['은하','우주 공간','우주의 중심','빛'],0,'붙임딱지는 은하에 해당해요.'],
+[5,'풍선에 바람을 더 불어 넣으면 붙임딱지 사이의 간격은?',['멀어진다','가까워진다','변하지 않는다','붙임딱지가 커진다'],0,'풍선 표면이 늘어나면서 붙임딱지들이 서로 멀어져요. 우주가 팽창하면 은하들이 서로 멀어져요.'],
+[5,'팽창하는 우주의 중심은 어디일까?',['중심이 없다','우리은하','태양','안드로메다 은하'],0,'우주는 모든 지점에서 균일하게 팽창하므로 팽창하는 우주에는 중심이 없어요.'],
+[5,'대부분의 외부 은하가 우리은하로부터 멀어지는 것처럼 관측되는 까닭은?',['우주 공간이 팽창하고 있기 때문','은하들이 스스로 도망치기 때문','우리은하가 우주의 중심이기 때문','은하들이 작아지기 때문'],0,'은하들이 실제로 멀어지는 운동을 하는 것이 아니라 우주 공간이 팽창하기 때문이에요.'],
+[5,'우주의 어느 곳에서 관측하더라도 외부 은하가 멀어지는 현상이 나타난다.',0,0,'우주가 모든 지점에서 균일하게 팽창하기 때문이에요.'],
+[5,'성운으로 알려져 있다가 허블이 거리를 측정해 외부 은하임을 밝혀낸 천체는?',['안드로메다 은하','오리온자리 성운','구상 성단','은하수'],0,'안드로메다 은하의 발견으로 우리은하가 우주 전체가 아니라는 사실을 알게 되었어요.'],
+[5,'건포도 빵이 오븐에서 부풀어 오르는 모습을 우주 팽창에 비유할 때, 건포도는 무엇에 해당할까?',['은하','우주 공간','우주의 중심','별빛'],0,'빵 반죽은 우주 공간, 건포도는 은하에 해당해요. 빵이 부풀면 건포도 사이가 멀어져요.'],
+// 6 우주 탐사
+[6,'최초의 인공위성은?',['스푸트니크 1호','아폴로 11호','허블 우주 망원경','주스호'],0,'스푸트니크 1호 발사 성공으로 본격적인 우주 탐사가 시작되었어요.'],
+[6,'인류가 처음으로 달에 착륙한 우주선은?',['아폴로 11호','스푸트니크 1호','뉴호라이즌스호','퍼서비어런스'],0,'아폴로 11호가 달 착륙에 성공했어요.'],
+[6,'명왕성을 통과하며 탐사한 탐사선은?',['뉴호라이즌스호','아폴로 11호','주스호','스푸트니크 1호'],0,'뉴호라이즌스호가 명왕성을 통과하며 탐사했어요.'],
+[6,'목성의 위성을 탐사하기 위해 발사된 탐사선은?',['주스호','뉴호라이즌스호','아폴로 11호','퍼서비어런스'],0,'주스호는 목성의 위성 탐사선이에요.'],
+[6,'화성 탐사 로버 퍼서비어런스의 성과가 아닌 것은?',['화성에 사람이 사는 도시를 건설했다','화성 표면의 바람 소리를 녹음했다','화성의 토양을 채취했다','화성의 대기로 산소를 만들었다'],0,'퍼서비어런스는 바람 소리 녹음, 토양 채취, 대기를 활용한 산소 생산에 성공했어요.'],
+[6,'우주 탐사를 위해 연구한 기술이 일상생활에 이용된 사례가 아닌 것은?',['건전지','메모리 폼','태양 전지','적외선 온도계'],0,'메모리 폼, 태양 전지, 적외선 온도계, 형상 기억 합금 인공 관절 등이 우주 기술에서 나왔어요.'],
+[6,'메모리 폼은 처음에 어떤 목적으로 개발되었을까?',['우주선이 작동할 때의 충격으로부터 우주 비행사를 보호하려고','우주에서 음식을 보관하려고','인공위성 안테나를 펴려고','먼 천체의 온도를 재려고'],0,'메모리 폼은 우주 비행사를 충격으로부터 보호하기 위해 개발되었어요.'],
+[6,'인공위성 안테나에 사용된 기술로 만든 인공 관절의 재료는?',['형상 기억 합금','메모리 폼','태양 전지','플라스틱 빨대'],0,'인공위성 안테나에 쓰인 형상 기억 합금이 인공 관절에 이용되었어요.'],
+[6,'먼 거리에 있는 천체의 온도를 측정하는 기술을 응용해 만든 생활용품은?',['적외선 온도계','메모리 폼','건전지','형광등'],0,'적외선 온도계는 먼 천체의 온도를 측정하는 기술을 응용했어요.'],
+[6,'우주 탐사의 의의로 옳지 않은 것은?',['실생활에 유용하게 활용할 수 없다','우주에 대한 호기심을 해결한다','과학기술 발전에 도움을 준다','미래에 인류가 살아갈 공간을 찾는다'],0,'우주 탐사로 얻은 기술과 지식은 다양한 산업에 응용되어 일상생활을 편리하게 해요.']
+]};
+</script>
+<script>
+(function(){
+  const NSV='http://www.w3.org/2000/svg',g=document.getElementById('stars'),svg=document.getElementById('space'),rk=document.getElementById('rocket');
+  let seed=11;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<260;i++){const c=document.createElementNS(NSV,'circle');c.setAttribute('cx',(rnd()*1800-500).toFixed(1));c.setAttribute('cy',(rnd()*700-250).toFixed(1));
+    c.setAttribute('r',(rnd()*1.4+.3).toFixed(2));c.setAttribute('fill','#fff');c.setAttribute('opacity',(rnd()*.6+.3).toFixed(2));
+    if(i%4===0){c.setAttribute('class','tw');c.style.animationDelay=(rnd()*2.4).toFixed(2)+'s'}g.appendChild(c)}
+  GAME.hero=r=>{r=Math.max(0,Math.min(1,r));rk.style.transform=`translate(${80+r*560}px,104px)`};
+  GAME.react=ok=>{svg.classList.remove('boost','hit');void svg.getBoundingClientRect();svg.classList.add(ok?'boost':'hit');setTimeout(()=>svg.classList.remove('boost','hit'),650)};
+})();
+</script>
+<script>
+(()=>{
+const G=window.GAME,$=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='quizgame-'+G.id;
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.stars=S.stars||{};S.best=S.best||{};if(S.sound===undefined)S.sound=true;
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const QS=G.Q.map((r,i)=>({id:i,s:r[0],q:r[1],o:r[2]||['O','X'],ox:!r[2],a:r[3],e:r[4]}));
+const NS=G.stages.length;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 소리 ---------- */
+let ac;
+function tone(fs,d=.1,type='triangle',gain=.07){
+  if(!S.sound)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+    fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(gain,t+i*d);g.gain.exponentialRampToValueAtTime(.0008,t+i*d+d*1.8);
+      o.connect(g).connect(ac.destination);o.start(t+i*d);o.stop(t+i*d+d*1.9)})}catch(e){}
+}
+const sfx={ok:c=>tone([660,880,1100+Math.min(c,8)*60],.07),no:()=>tone([240,170],.13,'sawtooth',.045),
+  win:()=>tone([523,659,784,1047,1319],.11),lose:()=>tone([392,330,262,196],.17),click:()=>tone([520],.04,'triangle',.035),
+  warn:()=>tone([900],.04,'square',.02)};
+
+/* ---------- 공통 ---------- */
+const hero=r=>{try{G.hero&&G.hero(r)}catch(e){}};
+const react=ok=>{try{G.react&&G.react(ok)}catch(e){}};
+const totalStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const maxStars=()=>NS*3;
+const starStr=n=>'<span class="stars" aria-label="별 '+n+'개">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}">★</i>`).join('')+'</span>';
+function setView(v){document.body.dataset.view=v;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}
+function soundBtn(){return `<button class="ghost sm" id="snd" aria-pressed="${S.sound}">${S.sound?'🔊 소리 켬':'🔇 소리 끔'}</button>`}
+function bindSound(){const b=$('#snd');if(b)b.onclick=()=>{S.sound=!S.sound;persist();b.textContent=S.sound?'🔊 소리 켬':'🔇 소리 끔';b.setAttribute('aria-pressed',S.sound);sfx.click()}}
+
+/* ---------- 타이틀 ---------- */
+function title(){
+  stopTimer();setView('title');hero(totalStars()/maxStars());
+  app.innerHTML=`<section class="panel center">
+    <p class="kicker">${esc(G.kicker)}</p>
+    <h1>${esc(G.title)}</h1>
+    <p class="lead">${esc(G.story)}</p>
+    <div class="menu">
+      <button class="btn big" id="go">▶ 모험 시작</button>
+      <button class="btn alt" id="rush">⏱ 60초 타임어택<small>최고 ${S.best.rush||0}점</small></button>
+      <button class="btn alt" id="boss">${esc(G.bossIcon)} 최종 보스전<small>최고 ${S.best.boss||0}점</small></button>
+    </div>
+    <p class="meta">모은 별 <b>${totalStars()}</b> / ${maxStars()} · 문제 ${QS.length}개 · 교과서 내용만으로 만들었어요</p>
+    <details class="how"><summary>게임 방법</summary>
+      <ul><li><b>스테이지</b>: 소단원마다 7문제. 하트 3개가 모두 사라지면 실패예요.</li>
+      <li><b>콤보</b>: 연속으로 맞히면 점수가 더 커져요. 빨리 맞힐수록 시간 보너스!</li>
+      <li><b>별</b>: 정답률 90% 이상 ★★★, 70% 이상 ★★, 끝까지 가면 ★</li>
+      <li><b>보스전</b>: 모든 단원이 섞여 나와요. <b>타임어택</b>: 60초 동안 최대한 많이!</li>
+      <li>키보드: 1~4 또는 O/X로 답하고 Enter로 다음 문제</li></ul></details>
+    <div class="row c">${soundBtn()}</div>
+  </section>`;
+  $('#go').onclick=()=>{sfx.click();map()};$('#rush').onclick=()=>{sfx.click();startRush()};$('#boss').onclick=()=>{sfx.click();startBoss()};bindSound();
+}
+
+/* ---------- 스테이지 지도 ---------- */
+function map(){
+  stopTimer();setView('map');hero(totalStars()/maxStars());
+  app.innerHTML=`<section class="panel">
+    <div class="row sb"><button class="ghost sm" id="home">← 처음 화면</button><span class="pill">★ ${totalStars()} / ${maxStars()}</span></div>
+    <h2>스테이지를 골라요</h2>
+    <ol class="map">${G.stages.map((s,i)=>{const st=S.stars[i]||0;return `<li><button class="node ${st?'clear':''}" data-s="${i}">
+      <span class="ico" aria-hidden="true">${esc(s.icon)}</span><span class="nm"><small>STAGE ${i+1}</small>${esc(s.name)}</span>
+      ${starStr(st)}<span class="bs">${S.best['s'+i]?'최고 '+S.best['s'+i]+'점':'도전 전'}</span></button></li>`}).join('')}
+      <li class="bossli"><button class="node boss" data-s="boss"><span class="ico" aria-hidden="true">${esc(G.bossIcon)}</span>
+      <span class="nm"><small>FINAL</small>${esc(G.bossName)}</span><span class="bs">${S.best.boss?'최고 '+S.best.boss+'점':'모든 단원 섞어서'}</span></button></li>
+    </ol></section>`;
+  $('#home').onclick=()=>{sfx.click();title()};
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{sfx.click();b.dataset.s==='boss'?startBoss():startStage(+b.dataset.s)});
+}
+
+/* ---------- 게임 진행 ---------- */
+let R=null,tick=null;
+function prep(q){if(q.ox)return{...q,oo:q.o,aa:q.a};const ord=shuf(q.o.map((_,i)=>i));return{...q,oo:ord.map(i=>q.o[i]),aa:ord.indexOf(q.a)}}
+function begin(mode,list,opt){
+  R={mode,list:list.map(prep),idx:0,hearts:opt.hearts,maxH:opt.hearts,score:0,combo:0,maxCombo:0,res:[],per:opt.per,
+     left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false};
+  setView('play');drawPlay();ask();if(mode==='rush')startTimer();
+}
+function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
+function startBoss(){const p=[];for(let s=0;s<NS;s++)p.push(...shuf(QS.filter(q=>q.s===s)).slice(0,2));begin('boss',shuf(p),{hearts:3,per:15,label:G.bossName})}
+function startRush(){begin('rush',shuf(QS),{hearts:0,total:60,label:'60초 타임어택'})}
+function startRetry(ids){begin('retry',shuf(ids.map(i=>QS[i])),{hearts:3,per:20,label:'틀린 문제 다시 풀기'})}
+
+function drawPlay(){
+  app.innerHTML=`<section class="play">
+    <div class="hud">
+      <div class="hearts" id="hearts" aria-label="남은 하트"></div>
+      <div class="sc"><small>SCORE</small><b id="score">0</b></div>
+      <div class="cb" id="combo" aria-live="polite"></div>
+      <button class="ghost sm" id="quit">나가기</button>
+    </div>
+    <div class="tbar" aria-hidden="true"><i id="tfill"></i><span id="tnum"></span></div>
+    <div class="dots" id="dots"></div>
+    <div class="qcard" id="qcard">
+      <div class="tagrow"><span class="tag" id="tag"></span><span class="qn" id="qn"></span></div>
+      <p class="q" id="qt"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb" aria-live="polite"></div>
+    </div></section>`;
+  $('#quit').onclick=()=>{sfx.click();stopTimer();R.mode==='rush'||R.mode==='boss'?title():(R.mode==='retry'?title():map())};
+  $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i)});
+}
+function hud(){
+  const h=$('#hearts');
+  if(R.mode==='rush')h.innerHTML='<span class="rushlbl">⏱ 타임어택</span>';
+  else h.innerHTML=Array.from({length:R.maxH},(_,i)=>`<i class="${i<R.hearts?'on':''}">♥</i>`).join('');
+  $('#score').textContent=R.score;
+  $('#combo').innerHTML=R.combo>=2?`<b>${R.combo}</b> COMBO`:'';
+  $('#combo').classList.toggle('hot',R.combo>=5);
+  const d=$('#dots');
+  if(R.mode==='rush')d.innerHTML=`<span class="rushc">${R.res.filter(r=>r.ok).length}문제 맞힘 · ${R.res.length}문제 풀이</span>`;
+  else d.innerHTML=R.list.map((_,i)=>{const r=R.res[i];return `<i class="${r?(r.ok?'ok':'no'):''} ${i===R.idx&&!R.done?'cur':''}"></i>`}).join('');
+  const prog=R.mode==='rush'?Math.min(1,R.res.filter(r=>r.ok).length/20):R.res.filter(r=>r&&r.ok).length/R.list.length;
+  hero(prog);
+}
+function ask(){
+  if(R.mode==='rush'&&R.idx>=R.list.length){R.list=R.list.concat(shuf(QS).map(prep))}
+  const q=R.list[R.idx];R.answered=false;R.t0=performance.now();
+  $('#tag').textContent=G.stages[q.s].icon+' '+G.stages[q.s].name;
+  $('#qn').textContent=R.mode==='rush'?'':`${R.idx+1} / ${R.list.length}`;
+  $('#qt').textContent=q.q;
+  const o=$('#opts');o.className='opts'+(q.ox?' ox':'');
+  o.innerHTML=q.oo.map((t,i)=>`<button class="opt ${q.ox?(i?'x':'o'):''}" data-i="${i}">${q.ox?(i?'✕':'◯'):`<span class="n">${i+1}</span><span class="t">${esc(t)}</span>`}</button>`).join('');
+  $('#fb').innerHTML='';hud();
+  if(R.mode!=='rush'){R.left=R.per;startTimer()}
+  const qc=$('#qcard');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
+}
+function startTimer(){
+  stopTimer();let last=performance.now(),warned=0;
+  const f=$('#tfill'),n=$('#tnum'),tot=R.mode==='rush'?R.total:R.per;
+  const draw=()=>{f.style.width=Math.max(0,R.left/tot*100)+'%';f.classList.toggle('low',R.left<=5);n.textContent=Math.ceil(Math.max(0,R.left))+'초'};
+  draw();
+  tick=setInterval(()=>{const now=performance.now();R.left-=(now-last)/1000;last=now;draw();
+    if(R.left<=3&&Math.ceil(R.left)!==warned&&R.left>0){warned=Math.ceil(R.left);sfx.warn()}
+    if(R.left<=0){stopTimer();if(R.mode==='rush'){R.answered=true;finish()}else if(!R.answered)answer(-1)}},100);
+}
+function stopTimer(){if(tick){clearInterval(tick);tick=null}}
+
+function answer(i){
+  if(R.answered||R.done)return;R.answered=true;
+  const q=R.list[R.idx],ok=i===q.aa,secs=(performance.now()-R.t0)/1000;
+  if(R.mode!=='rush')stopTimer();
+  let gain=0;
+  if(ok){R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);
+    const tb=R.mode==='rush'?Math.max(0,Math.round((6-secs)*10)):Math.max(0,Math.round(R.left*5));
+    gain=100+Math.min(R.combo-1,10)*20+tb;R.score+=gain;sfx.ok(R.combo);burst();popup('+'+gain)}
+  else{R.combo=0;if(R.mode!=='rush')R.hearts--;sfx.no();shake()}
+  R.res[R.idx]={q,ok,pick:i};react(ok);
+  [...$('#opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.aa)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+  hud();
+  const ansTxt=q.ox?q.oo[q.aa]:q.oo[q.aa];
+  if(R.mode==='rush'){
+    $('#fb').innerHTML=`<div class="flash ${ok?'':'bad'}">${ok?'정답!':'정답: '+esc(ansTxt)}</div>`;
+    setTimeout(()=>{if(R.done||R.left<=0)return;R.idx++;ask()},ok?450:1100);return;
+  }
+  const over=R.hearts<=0,last=R.idx>=R.list.length-1;
+  const head=i<0?'⏰ 시간 초과!':ok?pick(['정답이에요!','완벽해요!','좋아요!','그렇죠!']):'아쉬워요!';
+  $('#fb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${head}${ok?'':' 정답은 <u>'+esc(q.ox?q.oo[q.aa]:ansTxt)+'</u>'}</b><p>${esc(q.e)}</p>
+    <button class="btn" id="next">${over?'결과 보기':last?'결과 보기':'다음 문제 →'}</button></div>`;
+  const nb=$('#next');nb.onclick=next;nb.focus({preventScroll:true});
+  $('#fb').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+}
+const pick=a=>a[Math.random()*a.length|0];
+function next(){if(!R||!R.answered||R.done)return;sfx.click();if(R.hearts<=0&&R.mode!=='rush'||R.idx>=R.list.length-1){finish();return}R.idx++;ask()}
+
+function burst(){
+  if(reduced)return;const c=$('#qcard'),b=document.createElement('div');b.className='burst';
+  for(let k=0;k<16;k++){const s=document.createElement('i');const a=Math.PI*2*k/16,d=60+Math.random()*70;
+    s.style.setProperty('--x',Math.cos(a)*d+'px');s.style.setProperty('--y',Math.sin(a)*d+'px');s.style.setProperty('--h',(Math.random()*360|0));b.appendChild(s)}
+  c.appendChild(b);setTimeout(()=>b.remove(),900);
+}
+function popup(t){const s=$('#score');if(!s)return;const p=document.createElement('span');p.className='pop';p.textContent=t;s.parentNode.appendChild(p);setTimeout(()=>p.remove(),900)}
+function shake(){const c=$('#qcard');if(!c||reduced)return;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
+
+/* ---------- 결과 ---------- */
+function finish(){
+  stopTimer();R.done=true;
+  const done=R.res.filter(Boolean),ok=done.filter(r=>r.ok).length,acc=done.length?ok/done.length:0;
+  const cleared=R.mode==='rush'||R.hearts>0;
+  let stars=0;if(R.mode==='stage'&&cleared&&done.length===R.list.length)stars=acc>=.9?3:acc>=.7?2:1;
+  const key=R.mode==='stage'?'s'+R.stage:R.mode;let rec=false;
+  if(R.mode!=='retry'&&R.score>(S.best[key]||0)){S.best[key]=R.score;rec=true}
+  if(R.mode==='stage'&&stars>(S.stars[R.stage]||0))S.stars[R.stage]=stars;
+  persist();(cleared?sfx.win:sfx.lose)();setView('result');
+  const wrong=done.filter(r=>!r.ok);
+  const ttl=R.mode==='rush'?'⏱ 타임 오버!':!cleared?G.failText:acc===1?G.perfectText:G.clearText;
+  app.innerHTML=`<section class="panel center res">
+    <p class="kicker">${esc(R.label)}</p><h2>${esc(ttl)}</h2>
+    ${R.mode==='stage'?`<div class="bigstars">${starStr(stars)}</div>`:''}
+    <div class="big">${R.score}<small>점</small></div>${rec?'<p class="rec">🏆 최고 기록 경신!</p>':''}
+    <div class="stats"><div><b>${ok}/${done.length}</b><span>맞힌 문제</span></div><div><b>${Math.round(acc*100)}%</b><span>정답률</span></div><div><b>${R.maxCombo}</b><span>최대 콤보</span></div></div>
+    <div class="menu">
+      ${wrong.length?`<button class="btn" id="rw">틀린 ${wrong.length}문제 다시 풀기</button>`:''}
+      <button class="btn alt" id="again">다시 도전</button>
+      ${R.mode==='stage'&&R.stage<NS-1?`<button class="btn alt" id="nx">다음 스테이지 →</button>`:''}
+      <button class="ghost" id="back">${R.mode==='stage'?'스테이지 지도':'처음 화면'}</button>
+    </div>
+    ${wrong.length?`<h3>틀린 문제 복습</h3><div class="rev">${wrong.map(r=>`<div><b>${esc(r.q.q)}</b>
+      <p>정답: <strong>${esc(r.q.oo[r.q.aa])}</strong>${r.pick>=0?' · 내 답: '+esc(r.q.oo[r.pick]):' · 시간 초과'}</p><p class="ex">${esc(r.q.e)}</p></div>`).join('')}</div>`:''}
+  </section>`;
+  hero(R.mode==='stage'?stars/3:acc);
+  const m=R.mode,st=R.stage,ids=wrong.map(r=>r.q.id);
+  if(ids.length)$('#rw').onclick=()=>{sfx.click();startRetry(ids)};
+  $('#again').onclick=()=>{sfx.click();m==='stage'?startStage(st):m==='boss'?startBoss():m==='rush'?startRush():startRetry(ids.length?ids:R.list.map(q=>q.id))};
+  if($('#nx'))$('#nx').onclick=()=>{sfx.click();startStage(st+1)};
+  $('#back').onclick=()=>{sfx.click();m==='stage'?map():title()};
+}
+
+/* ---------- 키보드 ---------- */
+document.addEventListener('keydown',e=>{
+  if(document.body.dataset.view!=='play'||!R||R.done)return;
+  if(e.key==='Enter'&&R.answered&&R.mode!=='rush'){e.preventDefault();next();return}
+  if(R.answered)return;const q=R.list[R.idx];
+  if(q.ox){const k=e.key.toUpperCase();if(k==='O'||k==='1')answer(0);else if(k==='X'||k==='2')answer(1);return}
+  const n=+e.key;if(n>=1&&n<=q.oo.length)answer(n-1);
+});
+document.addEventListener('visibilitychange',()=>{});
+title();
+})();
+
+</script>
+</body>
+</html>
