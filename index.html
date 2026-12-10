@@ -255,6 +255,23 @@ body[data-view=play] .arena{position:sticky;top:6px;z-index:10;box-shadow:0 10px
 }
 @media (max-height:560px){.arena{height:120px}.av .px{width:58px}.foe.big .av .px{width:76px}}
 
+/* 보스전 봉인 해제 */
+.sealh{font-size:1.15em}.sealsub{font-size:.8em;color:var(--mute);font-weight:500}
+.opts.sealbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.sealbox .seq{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;max-width:100%}
+.sealbox .ar{flex:0 1 40px;min-width:0;height:44px;border-radius:9px;display:grid;place-items:center;font-size:clamp(18px,5.5vw,26px);font-weight:900;background:var(--card2);border:2px solid var(--line);color:var(--ink);animation:arin .3s both}
+.sealbox .ar.cur{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc);transform:translateY(-3px)}
+.sealbox .ar.done{background:var(--acc);border-color:var(--acc);color:var(--btnink);opacity:.55}
+.sealbox .seq.bad{animation:shake .42s}
+@keyframes arin{from{transform:scale(.2);opacity:0}}
+.sealbox .pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:56px 56px;gap:8px}
+.sealbox .pk{border-radius:14px;border:2px solid var(--line);background:var(--card2);color:var(--ink);font-size:28px;font-weight:900;cursor:pointer;touch-action:manipulation}
+.sealbox .pk.d0{grid-column:2;grid-row:1}.sealbox .pk.d3{grid-column:1;grid-row:2}.sealbox .pk.d2{grid-column:2;grid-row:2}.sealbox .pk.d1{grid-column:3;grid-row:2}
+.sealbox .pk.hit,.sealbox .pk:active{background:var(--acc);color:var(--btnink);transform:scale(.94)}
+.sealtip{margin:0;font-size:14px;color:var(--mute);min-height:1.2em}
+.tbar.minus{animation:minus .7s}
+@keyframes minus{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px #ff5a5a}}
+
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
 @keyframes fl{to{transform:scaleX(1.35)}}
@@ -581,7 +598,296 @@ golem:{p:{k:'#1a1c2c',r:'#8f563b',R:'#5d3a24',o:'#f77622',y:'#fee761'},rows:[
 '.kk.kRRRRRRk.kk.',
 '....krrk.krrk...',
 '...kRRk...kRRk..',
-'...kkk.....kkk..']}
+'...kkk.....kkk..']},
+wizard:{p:{k:'#1a1c2c',h:'#5b3a9a',H:'#3b2468',s:'#f2c69b',w:'#ffffff',y:'#fee761',b:'#8f563b',o:'#ffb347'},rows:[
+'.......k......k.',
+'......khk....kok',
+'.....khhhk....k.',
+'....khyhhhk...b.',
+'...kkkkkkkkk..b.',
+'....kssssk....b.',
+'....ksskskk...b.',
+'....kwsswk...kb.',
+'...khwwwwhk.ksk.',
+'..khhwwwwhhkkb..',
+'..khhhwwhhhk.b..',
+'..khhhhhhhhk.b..',
+'..khHhhhhHhk.b..',
+'..kHhhhhhhHk.b..',
+'..kHHHHHHHHk.b..',
+'..kkkkkkkkkk....']},
+flame:{p:{k:'#1a1c2c',r:'#e43b44',o:'#f77622',y:'#fee761',w:'#ffffff'},rows:[
+'.......k........',
+'......kok.......',
+'.....kork....k..',
+'....korrok..kok.',
+'...korroook.kok.',
+'..korrooooorrk..',
+'..korooyyoook...',
+'.korowyywyook...',
+'.korokyykyoork..',
+'.koroyyyyyyork..',
+'.korooyyyyoork..',
+'..korooyyoork...',
+'..kroooooork....',
+'...krrrrrrk.....',
+'....kkkkkk......',
+'................']},
+dragon:{p:{k:'#1a1c2c',d:'#b13e53',D:'#7a2236',y:'#fee761',w:'#ffffff',o:'#f77622'},rows:[
+'..kk......kk....',
+'.kddk....kddk...',
+'..kddkkkkddk....',
+'.kddddddddddk...',
+'kdwkddddddddk.kk',
+'kdkkddddddddkkdk',
+'kddddddDDddddddk',
+'kyyddddDDdddddk.',
+'.kkyddddddddddk.',
+'..kyyddDDddddDk.',
+'.kkkydddddddDk..',
+'koyk.kddddddk...',
+'.k...kdDkkdDk...',
+'.....kdk..kdk...',
+'....kkk..kkk....',
+'................']},
+miner:{p:{k:'#1a1c2c',y:'#feae34',Y:'#fee761',s:'#f2c69b',b:'#3a6ea5',B:'#264a75',g:'#8b9bb4',w:'#8f563b'},rows:[
+'....kkkkk.......',
+'...kyyyyyk......',
+'..kyyyyyyYk..kk.',
+'.kkkkkkkkkkkkggk',
+'...ksskssk.kgk.k',
+'...ksssssk.kwk..',
+'....kssssk.kwk..',
+'...kbkkkkbkkwk..',
+'..kbbbbbbbbskk..',
+'..kbkbbbbkbkk...',
+'..ksbbYYbbbk....',
+'...kbbbbbbk.....',
+'...kbbkkbbk.....',
+'...kBBk.kBBk....',
+'..kkkkk.kkkkk...',
+'................']},
+mushroom:{p:{k:'#1a1c2c',r:'#e43b44',R:'#a22633',w:'#ffffff',s:'#f2d0a9',S:'#c28569'},rows:[
+'................',
+'.....kkkkkk.....',
+'...kkrrwwrrkk...',
+'..krrrwwrrrrrk..',
+'.krwwrrrrrwwrrk.',
+'.krwwrrrrrwwrRk.',
+'krrrrrwwrrrrrRRk',
+'kRRrrrwwrrrrRRRk',
+'.kkkkkkkkkkkkkk.',
+'....kssssssk....',
+'....ksksssSk....',
+'....kssssSSk....',
+'...kssskkssSk...',
+'...ksssssssSk...',
+'....kkkkkkkk....',
+'................']},
+wisp:{p:{k:'#1a1c2c',d:'#3b2468',D:'#5b3a9a',c:'#2ce8f5',w:'#ffffff'},rows:[
+'................',
+'......kkkk......',
+'....kkddddkk....',
+'...kddddddddk...',
+'..kdDddddddDdk..',
+'..kdcwddcwdddk..',
+'..kdccddccdddk..',
+'..kdddddddddDk..',
+'...kddkkdddDk...',
+'...kdddddddk....',
+'....kdddDdk.....',
+'.....kddDk......',
+'......kddk......',
+'.......kdk......',
+'........k.......',
+'................']},
+prism:{p:{k:'#1a1c2c',c:'#2ce8f5',C:'#0095e9',v:'#b55088',w:'#ffffff',y:'#fee761',Y:'#feae34'},rows:[
+'.......k........',
+'......kck.......',
+'.....kcwck......',
+'....kccwcCk.....',
+'...kcccwcCCk....',
+'..kccvvvvcCCk...',
+'.kccvwwkvvcCCk..',
+'kcccvwkkvvccCCk.',
+'.kccvvvvvvcCCk..',
+'..kcccvvccCCk...',
+'.y.kccccccCk.y..',
+'yYy.kcccCCk.yYy.',
+'.y...kccCk...y..',
+'......kCk.......',
+'.......k........',
+'................']},
+scientist:{p:{k:'#1a1c2c',s:'#f2c69b',h:'#5d3a24',w:'#ffffff',W:'#c0cbdc',g:'#2ce8f5',f:'#63c74d',b:'#3a4466'},rows:[
+'................',
+'....kkkkk.......',
+'...khhhhhk......',
+'..khhhhhhhk.....',
+'..khkgkgkhk.....',
+'..khkggggsk.....',
+'...kssssssk.....',
+'....kssssk......',
+'...kwwwwwwk.kk..',
+'..kwwWwwWwwkfk..',
+'..kwkwwwwkwkffk.',
+'..kskwwwwkskkk..',
+'...kwwwwwwk.....',
+'...kbbkkbbk.....',
+'...kbbk.kbbk....',
+'..kkkk..kkkk....']},
+atom:{p:{k:'#1a1c2c',n:'#e43b44',N:'#a22633',o:'#5ef2c2',w:'#ffffff'},rows:[
+'................',
+'..o..........o..',
+'.ooo...kk...ooo.',
+'..o...knnk...o..',
+'.....knnnnk.....',
+'....knwnnwnk....',
+'.oo.knknnknk.oo.',
+'o..oknnnnnnko..o',
+'.oo.knnkknNk.oo.',
+'....kNnnnnNk....',
+'.....kNNNNk.....',
+'..o...kkkk...o..',
+'.ooo........ooo.',
+'..o..........o..',
+'................',
+'................']},
+mecha:{p:{k:'#1a1c2c',g:'#8b9bb4',G:'#5a6988',r:'#e43b44',y:'#feae34',c:'#5ef2c2'},rows:[
+'...k........k...',
+'...ky......yk...',
+'..kkkkkkkkkkkk..',
+'..kggggggggggk..',
+'..kgcckggcckGk..',
+'..kgcckggcckGk..',
+'..kggggggggggk..',
+'..kgkrkrkrkrGk..',
+'.kkkkkkkkkkkkkk.',
+'kgkGggyyyyggGkgk',
+'kgkGgyrrrrygGkgk',
+'kGkGggyyyyggGkGk',
+'.k.kGgggggggk.k.',
+'...kGGk..kGGk...',
+'..kgggk..kgggk..',
+'..kkkkk..kkkkk..']},
+ranger:{p:{k:'#1a1c2c',g:'#3e8948',G:'#265c42',s:'#f2c69b',b:'#8f563b',B:'#5d3a24',w:'#e8f1ff'},rows:[
+'.....kkkk.......',
+'....kggggk...kk.',
+'...kgggggGk.kbk.',
+'..kggsssGGk..kbk',
+'..kgssksskk..k.b',
+'...kssssk....k.b',
+'..kGkkkkGk..k..b',
+'.kGgggggGGkkk..b',
+'.kgkggggkgsssssb',
+'.kgkggggkkk.k..b',
+'..kbBBBBbk..k..b',
+'...kggggk...k.kb',
+'...kggkgk....kb.',
+'...kGk.kGk...kk.',
+'..kBBk.kBBk.....',
+'..kkk..kkkk.....']},
+bug:{p:{k:'#1a1c2c',p:'#5b6ee1',P:'#3f3f74',w:'#ffffff',y:'#fee761'},rows:[
+'................',
+'................',
+'..k.k...........',
+'...k.k..........',
+'....kkkkkkk.....',
+'...kwkpppppkk...',
+'..kykkpPppppPk..',
+'..kkkkpPppppPPk.',
+'.k...kpPpppppPk.',
+'....kpPpppppPPk.',
+'....kpPppppPPk..',
+'.....kkPPPPkk...',
+'....k.k.k.k.k...',
+'...k..k..k..k...',
+'................',
+'................']},
+treant:{p:{k:'#1a1c2c',g:'#63c74d',G:'#3e8948',b:'#8f563b',B:'#5d3a24',y:'#fee761',r:'#e43b44'},rows:[
+'....kkkkkkk.....',
+'..kkggGgggGkk...',
+'.kgGgggGggggGk..',
+'kgggGggggGgggGk.',
+'kGggggGgggggGGk.',
+'.kkGgggggGgGkk..',
+'...kkbbbbbbkk...',
+'...kbyBbbyBbk...',
+'...kbBBbbBBbk...',
+'.kkkbbbbbbbbkkk.',
+'kbBkbBkkkkBbkBbk',
+'k.kkbbbrrbbbkk.k',
+'....kbbbbbbBk...',
+'...kbBbkkbBbbk..',
+'..kbBk.kk.kBbbk.',
+'..kkk......kkk..']},
+medic:{p:{k:'#1a1c2c',w:'#ffffff',W:'#c0cbdc',r:'#e43b44',s:'#f2c69b',h:'#262b44',c:'#7fe0ff'},rows:[
+'................',
+'....kkkkk.......',
+'...kwwrwwk......',
+'...kwrrrwk......',
+'...kkkkkkkk.....',
+'...khssssk......',
+'...khsksk.....k.',
+'....kssk.....kck',
+'...kwwwwk...kck.',
+'..kwwrwwwkkkck..',
+'..kwrrrwwssck...',
+'..kwwrwwwkkk....',
+'..kwwwwwwk......',
+'...kWkkWk.......',
+'...khk.khk......',
+'..kkkk.kkkk.....']},
+germ:{p:{k:'#1a1c2c',g:'#99e550',G:'#5ba32b',y:'#fee761',w:'#ffffff'},rows:[
+'................',
+'.....k...k......',
+'......k.k.......',
+'....kkgggkk.....',
+'...kgggggggk....',
+'.kkgwkggwkggkk..',
+'..kgkkggkkggk...',
+'..kggggggggggk..',
+'.kkgggkkkggGgkk.',
+'..kgggggggGGk...',
+'...kgGgggGGk....',
+'....kkGGGkk.....',
+'......k.k.......',
+'.....k...k......',
+'................',
+'................']},
+virus:{p:{k:'#1a1c2c',v:'#b55088',V:'#68386c',y:'#fee761',w:'#ffffff'},rows:[
+'.......y........',
+'..y....k....y...',
+'...k.kkkkk.k....',
+'....kvvvvvk.....',
+'.y.kvvvvvvvk..y.',
+'..kvwkvvwkvvk.k.',
+'.ykvkkvvkkvvkk..',
+'..kvvvvvvvvVk...',
+'..kvvvkkkvvVk.y.',
+'.ykvvvvvvvVVkk..',
+'...kvVvvvVVk....',
+'....kkVVVkk.k...',
+'...k.kkkkk...y..',
+'..y....k........',
+'.......y........',
+'................']},
+germking:{p:{k:'#1a1c2c',g:'#99e550',G:'#5ba32b',y:'#fee761',Y:'#feae34',r:'#e43b44',w:'#ffffff'},rows:[
+'...y..y..y......',
+'...yYyyYyy......',
+'...yYYYYYy......',
+'.k.kkkkkkkk..k..',
+'..kgggggggggk.k.',
+'.kgwwkggwwkggk..',
+'kkgwkkggwkkgggkk',
+'.kgggggggggggGk.',
+'.kggrrrrrrgggGk.',
+'kkgrwrwrwrggGGkk',
+'.kggrrrrrrgGGGk.',
+'.kgggggggggGGk..',
+'..kgGgggggGGk.k.',
+'.k.kkGGGGGkk..k.',
+'..k..k...k..k...',
+'................']}
 };
 function sprite(name){
   const sp=SPR[name]||SPR.slime,c=document.createElement('canvas');c.width=16;c.height=16;c.className='px';
@@ -656,7 +962,7 @@ function title(){
     <p class="lead">${esc(G.story)}</p>
     <div class="menu">
       <button class="btn big" id="go">▶ 모험 시작</button>
-      <button class="btn alt" id="rush">⏱ 60초 타임어택<small>최고 ${S.best.rush||0}점</small></button>
+      <button class="btn alt" id="rush">⏱ 60초 타임어택<small>틀리면 -3초 · 최고 ${S.best.rush||0}점</small></button>
       <button class="btn alt" id="boss">${esc(G.bossIcon)} 최종 보스전<small>최고 ${S.best.boss||0}점</small></button>
     </div>
     <p class="meta">모은 별 <b>${totalStars()}</b> / ${maxStars()} · 문제 ${QS.length}개 · 교과서 내용만으로 만들었어요</p>
@@ -664,7 +970,7 @@ function title(){
       <ul><li><b>스테이지</b>: 소단원마다 7문제. 하트 3개가 모두 사라지면 실패예요.</li>
       <li><b>콤보</b>: 연속으로 맞히면 점수가 더 커져요. 빨리 맞힐수록 시간 보너스!</li>
       <li><b>별</b>: 정답률 90% 이상 ★★★, 70% 이상 ★★, 끝까지 가면 ★</li>
-      <li><b>보스전</b>: 모든 단원이 섞여 나와요. <b>타임어택</b>: 60초 동안 최대한 많이!</li>
+      <li><b>보스전</b>: 모든 단원이 섞여 나와요. <b>타임어택</b>: 60초 동안 최대한 많이! 틀리면 3초가 줄어요. 보스전에서는 중간에 <b>봉인 해제 방향키</b> 도전이 3번 나와요!</li>
       <li>키보드: 1~4 또는 O/X로 답하고 Enter로 다음 문제</li></ul></details>
     <div class="row c">${soundBtn()}</div>
   </section>`;
@@ -734,6 +1040,7 @@ function begin(mode,list,opt){
      left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false,start:Date.now()};
   R.foe=mode==='rush'?newFoe(0):{spr:mode==='boss'?(G.bossSprite||'demon'):FOES[(opt.stage||0)%FOES.length],boss:mode==='boss',name:mode==='boss'?G.bossName:mode==='retry'?'복습 몬스터':G.stages[opt.stage].name+' 몬스터',max:R.list.length*260};
   R.foe.hp=R.foe.max;R.kills=0;
+  if(mode==='boss'){const n=R.list.length,c=new Set();for(let k=0;k<3;k++){const a=Math.floor(n*k/3),b=Math.floor(n*(k+1)/3)-1;c.add(Math.max(1,a)+Math.floor(Math.random()*Math.max(1,b-Math.max(1,a)+1)))}R.sealAt=c}
   setView('play');drawPlay();ask();if(mode==='rush')startTimer();
 }
 function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
@@ -804,7 +1111,7 @@ function hurt(timeout){
   if(!flashEl){flashEl=document.createElement('div');flashEl.className='redflash';document.body.appendChild(flashEl)}
   if(reduced){fx(flashEl,'on',500);return}
   foe.style.setProperty('--dx',dist()+'px');fx(foe,'lunge',500);
-  setTimeout(()=>{sfx.hit();fx(flashEl,'on',520);fx(me,'hurt',520);fx(a,'quake',420);floatText(R.mode==='rush'?'MISS':timeout?'⏰ -♥':'-♥','ouch','#me')},200);
+  setTimeout(()=>{sfx.hit();fx(flashEl,'on',520);fx(me,'hurt',520);fx(a,'quake',420);floatText(R.mode==='rush'?'⏱ -3초':timeout?'⏰ -♥':'-♥','ouch','#me')},200);
 }
 function banner(txt,cls){const a=$('#arena');if(!a)return;const b=document.createElement('div');b.className='banner '+(cls||'');b.textContent=txt;a.appendChild(b)}
 function koFoe(){const foe=$('#foe'),me=$('#me');if(!foe||foe.classList.contains('ko'))return;R.foe.hp=0;drawFoe();sfx.ko();fx(foe,'ko');setTimeout(()=>{fx(me,'win');banner('K.O.!')},350)}
@@ -830,9 +1137,14 @@ function hud(){
 }
 function ask(){
   if(R.mode==='rush'&&R.idx>=R.list.length){R.list=R.list.concat(shuf(QS).map(prep))}
-  const q=R.list[R.idx];R.answered=false;R.t0=performance.now();
+  const q=R.list[R.idx];
   $('#tag').textContent=G.stages[q.s].icon+' '+G.stages[q.s].name;
   $('#qn').textContent=R.mode==='rush'?'':`${R.idx+1} / ${R.list.length}`;
+  if(R.mode==='boss'&&R.sealAt&&R.sealAt.has(R.idx)){R.sealAt.delete(R.idx);return startSeal()}
+  showQ();
+}
+function showQ(){
+  const q=R.list[R.idx];R.seal=null;R.answered=false;R.t0=performance.now();
   $('#qt').textContent=q.q;
   const o=$('#opts');o.className='opts'+(q.ox?' ox':'');
   o.innerHTML=q.oo.map((t,i)=>`<button class="opt ${q.ox?(i?'x':'o'):''}" data-i="${i}">${q.ox?(i?'✕':'◯'):`<span class="n">${i+1}</span><span class="t">${esc(t)}</span>`}</button>`).join('');
@@ -861,13 +1173,13 @@ function answer(i){
     const tb=R.mode==='rush'?Math.max(0,Math.round((6-secs)*10)):Math.max(0,Math.round(R.left*5));
     gain=100+Math.min(R.combo-1,10)*20+tb;R.score+=gain;sfx.ok(R.combo);burst();popup('+'+gain);
     attack(gain,R.combo>=5,R.mode!=='rush'&&R.idx>=R.list.length-1)}
-  else{R.combo=0;if(R.mode!=='rush')R.hearts--;sfx.no();shake();hurt(i<0)}
+  else{R.combo=0;if(R.mode!=='rush')R.hearts--;else{R.left=Math.max(0,R.left-3);const tb=$('.tbar');if(tb)fx(tb,'minus',700)}sfx.no();shake();hurt(i<0)}
   R.res[R.idx]={q,ok,pick:i};react(ok);
   [...$('#opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.aa)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
   hud();
   const ansTxt=q.ox?q.oo[q.aa]:q.oo[q.aa];
   if(R.mode==='rush'){
-    $('#fb').innerHTML=`<div class="flash ${ok?'':'bad'}">${ok?'정답!':'정답: '+esc(ansTxt)}</div>`;
+    $('#fb').innerHTML=`<div class="flash ${ok?'':'bad'}">${ok?'정답!':'⏱ -3초 · 정답: '+esc(ansTxt)}</div>`;
     setTimeout(()=>{if(R.done||R.left<=0)return;R.idx++;ask()},ok?450:1100);return;
   }
   const over=R.hearts<=0,last=R.idx>=R.list.length-1;
@@ -880,7 +1192,7 @@ function answer(i){
     if(r.bottom>innerHeight-8)fb.scrollIntoView({behavior:reduced?'auto':'smooth',block:'end'})},reduced?0:750);
 }
 const pick=a=>a[Math.random()*a.length|0];
-function next(){if(!R||!R.answered||R.done)return;sfx.click();if(R.hearts<=0&&R.mode!=='rush'||R.idx>=R.list.length-1){finish();return}R.idx++;ask()}
+function next(){if(!R||!R.answered||R.done||R.seal)return;sfx.click();if(R.hearts<=0&&R.mode!=='rush'||R.idx>=R.list.length-1){finish();return}R.idx++;ask()}
 
 function burst(){
   if(reduced)return;const c=$('#qcard'),b=document.createElement('div');b.className='burst';
@@ -936,9 +1248,40 @@ function showResult(){
   $('#back').onclick=()=>{sfx.click();m==='stage'?map():title()};
 }
 
+
+/* ---------- 보스전: 봉인 해제 방향키 ---------- */
+const AR=['↑','→','↓','←'];
+function startSeal(){
+  stopTimer();R.answered=true;
+  const seq=[];for(let k=0;k<8;k++)seq.push(Math.random()*4|0);
+  R.seal={seq,i:0,miss:0,t0:performance.now()};
+  $('#tfill').style.width='100%';$('#tfill').classList.remove('low');$('#tnum').textContent='🔒';
+  $('#qt').innerHTML=`<b class="sealh">🔒 보스의 봉인 발동!</b><br><span class="sealsub">방향키를 순서대로 눌러 봉인을 풀면 문제가 나와요</span>`;
+  const o=$('#opts');o.className='opts sealbox';
+  o.innerHTML=`<div class="seq" id="seq">${seq.map((d,k)=>`<span class="ar" style="animation-delay:${k*90}ms">${AR[d]}</span>`).join('')}</div>
+    <div class="pad">${[0,3,2,1].map(d=>`<button type="button" class="pk d${d}" data-d="${d}" aria-label="${['위','오른쪽','아래','왼쪽'][d]}">${AR[d]}</button>`).join('')}</div>
+    <p class="sealtip" id="sealtip">키보드 방향키나 아래 버튼을 눌러요</p>`;
+  o.querySelectorAll('.pk').forEach(b=>b.onclick=()=>sealIn(+b.dataset.d));
+  $('#fb').innerHTML='';hud();if(R.idx===0)drawFoe();
+  sealDraw();banner('봉인 발동!','seal');setTimeout(()=>document.querySelectorAll('#arena .banner.seal').forEach(b=>b.remove()),1400);
+  const qc=$('#qcard');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
+}
+function sealDraw(){const S=R.seal,el=$('#seq');if(!S||!el)return;[...el.children].forEach((c,k)=>{c.classList.toggle('done',k<S.i);c.classList.toggle('cur',k===S.i)})}
+function sealIn(d){
+  const S=R.seal;if(!S||R.done)return;
+  const b=document.querySelector('.pk.d'+d);if(b)fx(b,'hit',180);
+  if(d===S.seq[S.i]){S.i++;sfx.ok(S.i);sealDraw();
+    if(S.i>=S.seq.length){
+      const secs=(performance.now()-S.t0)/1000,bonus=Math.max(50,200-S.miss*40-Math.round(Math.max(0,secs-4)*10));
+      R.score+=bonus;popup('🔓 +'+bonus);hud();$('#sealtip').textContent=`봉인 해제! 보너스 +${bonus}`;
+      attack(bonus,true,false);R.seal=null;setTimeout(()=>{if(!R.done)showQ()},650);
+    }
+  }else{S.miss++;S.i=0;sfx.no();sealDraw();fx($('#seq'),'bad',420);$('#sealtip').textContent='틀렸어요! 처음부터 다시';}
+}
 /* ---------- 키보드 ---------- */
 document.addEventListener('keydown',e=>{
   if(document.body.dataset.view!=='play'||!R||R.done)return;
+  if(R.seal){const d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d!=null){e.preventDefault();sealIn(d)}return}
   if(e.key==='Enter'&&R.answered&&R.mode!=='rush'){e.preventDefault();next();return}
   if(R.answered)return;const q=R.list[R.idx];
   if(q.ox){const k=e.key.toUpperCase();if(k==='O'||k==='1')answer(0);else if(k==='X'||k==='2')answer(1);return}
