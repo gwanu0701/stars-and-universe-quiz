@@ -226,6 +226,26 @@ body[data-view=play] #hero{display:none}
 @keyframes ban{0%{transform:translate(-50%,-50%) scale(2.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
 .sheetbtn{text-decoration:none;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){.arena *,.redflash{animation-duration:.01ms!important}}
+/* ---------- 픽셀 아트 ---------- */
+.av .px{display:block;width:clamp(72px,14vw,104px);height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.foe.big .av .px{width:clamp(96px,19vw,144px)}
+.av{font-size:0;filter:drop-shadow(0 5px 0 #0007)}
+.arena{background:
+  linear-gradient(180deg,transparent calc(100% - 22px),#0000 0),
+  radial-gradient(500px 160px at 50% 120%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),
+  linear-gradient(180deg,var(--bg2),var(--card));padding-bottom:20px}
+.arena::after{bottom:0;height:20px;background:
+  linear-gradient(180deg,#0000 0 4px,#0004 4px 5px,#0000 5px 12px,#0004 12px 13px,#0000 13px),
+  repeating-linear-gradient(90deg,#2b3150 0 22px,#1d2138 22px 24px),
+  linear-gradient(180deg,#3b4370,#2b3150);border-top:3px solid #4a548a}
+.dmg,.banner,.fn{font-family:"Galmuri11","DungGeunMo","Courier New",monospace;letter-spacing:.02em}
+.dmg{text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000}
+.banner{text-shadow:3px 3px 0 #000,-3px 3px 0 #000,3px -3px 0 #000,-3px -3px 0 #000,0 0 20px #ff8a00}
+.hp{border-radius:0;border:2px solid #000;height:14px;box-shadow:0 0 0 2px var(--line)}
+.hp i{background:linear-gradient(180deg,#ff6b7f 0 40%,#e43b44 40%)}
+.slash{border-radius:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff88 6px 8px);box-shadow:0 0 0 2px var(--acc)}
+.foe .av{animation:idle 1s steps(2) infinite}
+.arena{height:clamp(170px,30vw,220px)}.hpw{top:10px}
 
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
@@ -270,7 +290,7 @@ id:'stars-and-universe',
 kicker:'중2 과학 Ⅷ. 별과 우주 · 퀴즈 어드벤처',
 title:'우주 탐사 대작전',
 story:'탐사선을 타고 지구를 떠나 먼 우주로! 문제를 맞힐 때마다 탐사선이 앞으로 나아가요. 일곱 개의 관문을 통과해 은하 너머까지 날아가 보세요.',
-heroIcon:'🧑‍🚀',foes:['👽','🛸','🌑','🦑','👾','🐙','🪐','🤖'],bossIcon:'☄️',bossName:'소행성 폭풍 돌파',
+heroSprite:'astro',foeSprites:['alien','ufo','squid','robot'],bossSprite:'golem',bossIcon:'☄️',bossName:'소행성 폭풍 돌파',
 failText:'연료 고갈! 하트가 모두 사라졌어요',clearText:'관문 통과!',perfectText:'완벽한 항해예요!',
 stages:[{icon:'🔭',name:'별까지의 거리'},{icon:'✨',name:'별의 밝기와 등급'},{icon:'🌡️',name:'별의 색과 표면 온도'},{icon:'🌌',name:'우리은하의 구조'},
   {icon:'☁️',name:'우리은하의 구성 천체'},{icon:'🎈',name:'팽창하는 우주'},{icon:'🚀',name:'우주 탐사'}],
@@ -365,6 +385,202 @@ Q:[
 })();
 </script>
 <script>
+/* 직접 그린 16x16 픽셀 캐릭터. '.'은 투명, 나머지 글자는 각 캐릭터의 색. 용사는 오른쪽, 몬스터는 왼쪽을 본다. */
+const SPR={
+knight:{p:{k:'#1a1c2c',s:'#c0cbdc',S:'#8b9bb4',w:'#ffffff',r:'#e43b44',R:'#a22633',b:'#3a4466',y:'#feae34',g:'#e8f1ff',G:'#9fb4d6'},rows:[
+'.....rr.........',
+'....rrR.........',
+'...kkkkkk.......',
+'..kssssSSk......',
+'..kswwsSSk......',
+'..kskkkkSk....gk',
+'..ksssssSk...gGk',
+'...kkkkkk...gGk.',
+'.rkSssSsSk.gGk..',
+'rRkssssssskGk...',
+'rRkSyyyySkyk....',
+'rRksssssskk.....',
+'.rkSsskSSk......',
+'..kssk.ssk......',
+'..kbbk.kbbk.....',
+'.kkkk..kkkkk....']},
+astro:{p:{k:'#1a1c2c',w:'#ffffff',W:'#c0cbdc',v:'#4fa4ff',V:'#2b5fb3',o:'#feae34',r:'#e43b44',b:'#3a4466'},rows:[
+'.....kkkkk......',
+'....kwwwwwk.....',
+'...kwwwwwwwk....',
+'..kWwvvvvvwwk...',
+'..kwvwvVVVvwk...',
+'..kwvvVVVVvwk.r.',
+'..kWwvvvvvwWk.k.',
+'...kWwwwwwWk..k.',
+'.kkkkWwwwWkkk.k.',
+'kbWwwwoowwwWkkw.',
+'kbWkwwoowwkWwwk.',
+'kbbkwwwwwwk.kk..',
+'.kk.kWwwwWk.....',
+'....kwwkwwk.....',
+'...kWWk.kWWk....',
+'...kkkk.kkkk....']},
+slime:{p:{k:'#1a1c2c',g:'#63c74d',G:'#3e8948',l:'#a8e06c',w:'#ffffff'},rows:[
+'................',
+'................',
+'................',
+'................',
+'.......k........',
+'......klk.......',
+'.....kkllkkk....',
+'....kllgggggk...',
+'...klgggggggGk..',
+'..klwkgggwkggGk.',
+'..kgkkgggkkgggk.',
+'..kgggggggggggk.',
+'..kgggkkkggggGk.',
+'..kGgggggggGGGk.',
+'...kkkkkkkkkkk..',
+'................']},
+bat:{p:{k:'#1a1c2c',p:'#b55088',P:'#68386c',y:'#fee761'},rows:[
+'................',
+'................',
+'................',
+'..k..........k..',
+'.kpk..k..k..kpk.',
+'.kppk.kkkk.kppk.',
+'kpPppkPppPkppPpk',
+'kpPPpkyppykpPPpk',
+'kPkPpkppppkpPkPk',
+'k.kPPkpkkpkPPk.k',
+'...kkkPppPkkk...',
+'......kPPk......',
+'......k..k......',
+'................',
+'................',
+'................']},
+ghost:{p:{k:'#1a1c2c',w:'#f4f4f4',W:'#c0cbdc',b:'#262b44',c:'#2ce8f5'},rows:[
+'................',
+'.....kkkkkk.....',
+'....kwwwwwwk....',
+'...kwwwwwwwwk...',
+'..kwbbwwbbwwwk..',
+'..kwbcwwbcwwwk..',
+'..kwwwwwwwwwwk..',
+'..kwwwkkwwwwwk..',
+'..kwwwkkwwwwWk..',
+'..kwwwwwwwwwWk..',
+'..kWwwwwwwwWWk..',
+'..kWWwwwwwWWWk..',
+'..kWkWWkkWWkWk..',
+'..kk.kk..kk.kk..',
+'................',
+'................']},
+robot:{p:{k:'#1a1c2c',g:'#8b9bb4',G:'#5a6988',r:'#e43b44',y:'#feae34',w:'#ffffff'},rows:[
+'.......y........',
+'......kyk.......',
+'.......k........',
+'...kkkkkkkkk....',
+'...kggggggggk...',
+'...krrwgggggk...',
+'...krrrgggggk...',
+'...kgkkkkkkgk...',
+'...kGGGGGGGGk...',
+'....kkkkkkkk....',
+'..kkggggggggkk..',
+'.kgkgGyyGgGkgk..',
+'.kgkggGGgggkgk..',
+'.kkkgggggggkkk..',
+'....kGk..kGk....',
+'...kkkk..kkkk...']},
+alien:{p:{k:'#1a1c2c',l:'#63c74d',L:'#3e8948',b:'#181425',w:'#ffffff'},rows:[
+'.....k....k.....',
+'.....kl..lk.....',
+'....kkkkkkkk....',
+'...kllllllllk...',
+'..kllllllllllk..',
+'..kbbwlllbbwlk..',
+'..kbbbblllbbbk..',
+'..klbblllllbbk..',
+'...klllllllllk..',
+'....kllkkllk....',
+'.....kllllk.....',
+'....kLllllLk....',
+'...kLkllllkLk...',
+'...kk.kllk.kk...',
+'......kLLk......',
+'.....kk..kk.....']},
+ufo:{p:{k:'#1a1c2c',s:'#c0cbdc',S:'#8b9bb4',c:'#2ce8f5',w:'#ffffff',y:'#feae34',g:'#63c74d'},rows:[
+'................',
+'................',
+'................',
+'......kkkk......',
+'.....kcwcck.....',
+'....kccgcwck....',
+'....kcgggcck....',
+'...kkkkkkkkkk...',
+'.kkssssssssssk..',
+'kssysssysssysssk',
+'kSSSSSSSSSSSSSSk',
+'.kkSSSSSSSSSSkk.',
+'...kkkkkkkkkk...',
+'....c..c..c.....',
+'...c...c...c....',
+'................']},
+squid:{p:{k:'#1a1c2c',q:'#b55088',Q:'#68386c',w:'#ffffff'},rows:[
+'......kkkk......',
+'.....kqqqqk.....',
+'....kqqqqqqk....',
+'...kqqqqqqqqk...',
+'...kqqqqqqqqk...',
+'...kqwkqqwkqk...',
+'...kqkkqqkkqk...',
+'...kqqqqqqqqk...',
+'....kQQQQQQk....',
+'...kqkqkkqkqk...',
+'..kqk.qkkq.kqk..',
+'..kq..kqqk..qk..',
+'..k...kqqk...k..',
+'......kq.k......',
+'.....kk..kk.....',
+'................']},
+demon:{p:{k:'#1a1c2c',d:'#68386c',D:'#b55088',y:'#feae34',Y:'#fee761',r:'#e43b44',w:'#ffffff'},rows:[
+'..y..........y..',
+'.yYk........kYy.',
+'..kYk.kkkk.kYk..',
+'...kkkddddkkk...',
+'..kddddddddddk..',
+'..kdrrdddddrrdk.',
+'..kddrdddddrddk.',
+'..kdddddddddddk.',
+'..kdkwkwkwkwkdk.',
+'...kdkkkkkkkdk..',
+'..kDkddddddkDk..',
+'.kDDkdyYYydkDDk.',
+'.kDkkddYYddkkDk.',
+'..k.kdddddddk.k.',
+'....kdk...kdk...',
+'...kkkk...kkkk..']},
+golem:{p:{k:'#1a1c2c',r:'#8f563b',R:'#5d3a24',o:'#f77622',y:'#fee761'},rows:[
+'....kkkkkkk.....',
+'...krrrrrrRk....',
+'..krrRrrorrRk...',
+'.krrrrrooRrrRk..',
+'.kryykrrrryykRk.',
+'.krykkrrrrykkrk.',
+'.krrrrRrrrrrrRk.',
+'.kRrokkkkkkorRk.',
+'..kRrrrrrrrrRk..',
+'.kkrRrrorrrRrkk.',
+'krrkRrrrrorRkrrk',
+'kRrkkRrrrrRkkrRk',
+'.kk.kRRRRRRk.kk.',
+'....krrk.krrk...',
+'...kRRk...kRRk..',
+'...kkk.....kkk..']}
+};
+function sprite(name){
+  const sp=SPR[name]||SPR.slime,c=document.createElement('canvas');c.width=16;c.height=16;c.className='px';
+  const x=c.getContext('2d');sp.rows.forEach((row,y)=>[...row].forEach((ch,i)=>{const col=sp.p[ch];if(col){x.fillStyle=col;x.fillRect(i,y,1,1)}}));
+  return c;
+}
+
 (()=>{
 const G=window.GAME,$=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -508,7 +724,7 @@ function prep(q){if(q.ox)return{...q,oo:q.o,aa:q.a};const ord=shuf(q.o.map((_,i)
 function begin(mode,list,opt){
   R={mode,list:list.map(prep),idx:0,hearts:opt.hearts,maxH:opt.hearts,score:0,combo:0,maxCombo:0,res:[],per:opt.per,
      left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false,start:Date.now()};
-  R.foe=mode==='rush'?newFoe(0):{icon:mode==='boss'?G.bossIcon:FOES[(opt.stage||0)%FOES.length],name:mode==='boss'?G.bossName:mode==='retry'?'복습 몬스터':G.stages[opt.stage].name+' 몬스터',max:R.list.length*260};
+  R.foe=mode==='rush'?newFoe(0):{spr:mode==='boss'?(G.bossSprite||'demon'):FOES[(opt.stage||0)%FOES.length],boss:mode==='boss',name:mode==='boss'?G.bossName:mode==='retry'?'복습 몬스터':G.stages[opt.stage].name+' 몬스터',max:R.list.length*260};
   R.foe.hp=R.foe.max;R.kills=0;
   setView('play');drawPlay();ask();if(mode==='rush')startTimer();
 }
@@ -521,7 +737,7 @@ function drawPlay(){
   app.innerHTML=`<section class="play">
     <div class="arena" id="arena" aria-hidden="true">
       <div class="hpw"><span class="fn" id="fname"></span><div class="hp"><i id="hpf"></i></div></div>
-      <div class="ftr me" id="me"><span class="av">${esc(G.heroIcon||'🦸')}</span></div>
+      <div class="ftr me" id="me"><span class="av" id="meav"></span></div>
       <div class="ftr foe" id="foe"><span class="av" id="foeav"></span></div>
     </div>
     <div class="hud">
@@ -542,11 +758,14 @@ function drawPlay(){
   $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i)});
 }
 /* ---------- 전투 연출 ---------- */
-const FOES=G.foes||['👻','👹','🐲','🦂','🤖','🐙','👺','🦇','🧟','🕷️'];
-function newFoe(k){return{icon:FOES[k%FOES.length],name:'몬스터 '+(k+1)+'호',max:600,hp:600}}
+const FOES=G.foeSprites||['slime','bat','ghost','robot'];
+function newFoe(k){return{spr:FOES[k%FOES.length],name:'몬스터 '+(k+1)+'호',max:600,hp:600}}
 let flashEl=null;
 function drawFoe(){
-  const f=R.foe,av=$('#foeav');if(!av)return;av.textContent=f.icon;
+  const f=R.foe,av=$('#foeav');if(!av)return;
+  if(av.dataset.s!==f.spr){av.replaceChildren(sprite(f.spr));av.dataset.s=f.spr}
+  $('#foe').classList.toggle('big',!!f.boss);
+  const me=$('#meav');if(me&&!me.firstChild)me.appendChild(sprite(G.heroSprite||'knight'));
   $('#fname').textContent=f.name+(R.mode==='rush'?` · 처치 ${R.kills}`:'');
   $('#hpf').style.width=Math.max(0,f.hp/f.max*100)+'%';
 }
