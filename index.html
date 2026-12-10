@@ -246,6 +246,14 @@ body[data-view=play] #hero{display:none}
 .slash{border-radius:0;height:8px;background:repeating-linear-gradient(90deg,#fff 0 6px,#ffffff88 6px 8px);box-shadow:0 0 0 2px var(--acc)}
 .foe .av{animation:idle 1s steps(2) infinite}
 .arena{height:clamp(170px,30vw,220px)}.hpw{top:10px}
+/* 전투 무대는 문제를 풀 때 화면 위에 붙어 있다 */
+body[data-view=play] .arena{position:sticky;top:6px;z-index:10;box-shadow:0 10px 24px -12px #000}
+@media (max-width:520px){
+  .arena{height:132px;padding:0 22px 18px;margin-bottom:10px}
+  .av .px{width:62px}.foe.big .av .px{width:82px}
+  .hpw{width:55%;top:8px;right:10px}
+}
+@media (max-height:560px){.arena{height:120px}.av .px{width:58px}.foe.big .av .px{width:76px}}
 
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
@@ -829,6 +837,7 @@ function ask(){
   const o=$('#opts');o.className='opts'+(q.ox?' ox':'');
   o.innerHTML=q.oo.map((t,i)=>`<button class="opt ${q.ox?(i?'x':'o'):''}" data-i="${i}">${q.ox?(i?'✕':'◯'):`<span class="n">${i+1}</span><span class="t">${esc(t)}</span>`}</button>`).join('');
   $('#fb').innerHTML='';hud();if(R.idx===0)drawFoe();
+  if(scrollY>0)window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
   if(R.mode!=='rush'){R.left=R.per;startTimer()}
   const qc=$('#qcard');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
 }
@@ -866,7 +875,9 @@ function answer(i){
   $('#fb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${head}${ok?'':' 정답은 <u>'+esc(q.ox?q.oo[q.aa]:ansTxt)+'</u>'}</b><p>${esc(q.e)}</p>
     <button class="btn" id="next">${over?'결과 보기':last?'결과 보기':'다음 문제 →'}</button></div>`;
   const nb=$('#next');nb.onclick=next;nb.focus({preventScroll:true});
-  $('#fb').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  /* 공격·피격 장면을 먼저 보여 준 뒤, 설명이 화면 밖에 있을 때만 살짝 내려 준다 (전투 무대는 위에 붙어 있음) */
+  setTimeout(()=>{const fb=$('#fb');if(!fb||R.done)return;const r=fb.getBoundingClientRect();
+    if(r.bottom>innerHeight-8)fb.scrollIntoView({behavior:reduced?'auto':'smooth',block:'end'})},reduced?0:750);
 }
 const pick=a=>a[Math.random()*a.length|0];
 function next(){if(!R||!R.answered||R.done)return;sfx.click();if(R.hearts<=0&&R.mode!=='rush'||R.idx>=R.list.length-1){finish();return}R.idx++;ask()}
