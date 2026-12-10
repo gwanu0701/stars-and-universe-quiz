@@ -379,7 +379,7 @@ P.queue=P.queue||[];
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};saveP();
 const RANK_URL='https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec'.indexOf('%%')===0?'':'https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec';
 const TEACHER_PIN='1204';
-const SHEET_URL='%%SHEET_URL%%'.indexOf('%%')===0?'':'%%SHEET_URL%%';
+const SHEET_URL='https://docs.google.com/spreadsheets/d/1Jf2SvCNBO9x1nsCgnfSfb8rVQVgmQnjjEHsFEh4DRxA/edit'.indexOf('%%')===0?'':'https://docs.google.com/spreadsheets/d/1Jf2SvCNBO9x1nsCgnfSfb8rVQVgmQnjjEHsFEh4DRxA/edit';
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* 문제마다 원래 문장으로 만든 고유 번호(id): 원본 순서가 바뀌어도 선생님이 고친 내용이 그 문제에 붙어 있다 */
 const hid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
