@@ -138,7 +138,7 @@ body[data-view=play] .foot{display:none}
 .modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:50;padding:16px}
 .mbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:min(340px,100%);display:grid;gap:10px;text-align:center}
 .mbox h3{margin:0}.mbox p{margin:0;color:var(--mute)}
-.mbox input{text-align:center;letter-spacing:.4em}
+.mbox #pin{text-align:center;letter-spacing:.4em}
 .mbox .row{gap:10px;margin-top:6px}
 body[data-view=teacher] #hero{display:none}
 .tv h2{margin:0}
@@ -156,6 +156,27 @@ body[data-view=teacher] #hero{display:none}
 .rank td:first-child{font-size:18px;text-align:center;width:3em}
 .rank .num{font-weight:850;color:var(--acc);font-variant-numeric:tabular-nums}
 .rank tr.top td{background:color-mix(in srgb,var(--gold) 8%,transparent)}
+/* ---------- 문제 관리 ---------- */
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:12px 0 4px}
+.seg button{border:0;background:transparent;color:var(--mute);font:inherit;font-weight:800;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--acc);color:var(--btnink)}
+.qlist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
+.qi.hid{opacity:.5}
+.qh{display:flex;gap:6px;align-items:center}
+.qno{font-weight:850;color:var(--acc2);margin-right:4px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--mute)}
+.badge.ed{color:var(--gold);border-color:var(--gold)}.badge.off{color:var(--no);border-color:var(--no)}
+.qq{margin:6px 0 2px;font-weight:700}.qa{margin:0 0 8px;color:var(--mute);font-size:15px}
+.qe{width:min(560px,100%);text-align:left;max-height:90vh;overflow:auto}
+.qe label{display:grid;gap:4px;font-weight:800}
+.qe textarea,.qe .eo{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card2);color:var(--ink);resize:vertical}
+.qe fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:8px}
+.qe legend{font-weight:800;padding:0 6px}
+.qe .opt-e{display:flex;gap:8px;align-items:center;font-weight:400}
+.qe .opt-e .eo{flex:1}
+.qe input[type=radio]{width:20px;height:20px;accent-color:var(--acc)}
+.qe .rd{display:inline-flex;gap:6px;align-items:center;font-size:20px;margin-right:18px}
 
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
@@ -310,7 +331,19 @@ const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};sa
 const RANK_URL='https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec'.indexOf('%%')===0?'':'https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec';
 const TEACHER_PIN='1204';
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const QS=G.Q.map((r,i)=>({id:i,s:r[0],q:r[1],o:r[2]||['O','X'],ox:!r[2],a:r[3],e:r[4]}));
+/* 문제마다 원래 문장으로 만든 고유 번호(id): 원본 순서가 바뀌어도 선생님이 고친 내용이 그 문제에 붙어 있다 */
+const hid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
+const ORIG=G.Q.map((r,i)=>({id:r[0]+'-'+hid(r[1]),no:i+1,s:r[0],q:r[1],o:r[2]||['O','X'],ox:!r[2],a:r[3],e:r[4]}));
+const OVKEY='quizgame-ov-'+G.id;
+let OV={};try{OV=JSON.parse(localStorage.getItem(OVKEY))||{}}catch(e){}
+let QS=[],QMAP={};
+function applyOv(){
+  QS=[];QMAP={};
+  ORIG.forEach(o=>{const v=OV[o.id];if(v&&v.hide)return;
+    const q=v&&v.q!=null?{...o,q:v.q,e:v.e,a:v.a,o:o.ox?['O','X']:(v.o||o.o),edited:true}:{...o};
+    QS.push(q);QMAP[q.id]=q});
+}
+applyOv();
 const NS=G.stages.length;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -429,7 +462,7 @@ function begin(mode,list,opt){
 function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
 function startBoss(){const p=[];for(let s=0;s<NS;s++)p.push(...shuf(QS.filter(q=>q.s===s)).slice(0,2));begin('boss',shuf(p),{hearts:3,per:15,label:G.bossName})}
 function startRush(){begin('rush',shuf(QS),{hearts:0,total:60,label:'60초 타임어택'})}
-function startRetry(ids){begin('retry',shuf(ids.map(i=>QS[i])),{hearts:3,per:20,label:'틀린 문제 다시 풀기'})}
+function startRetry(ids){begin('retry',shuf(ids.map(i=>QMAP[i]).filter(Boolean)),{hearts:3,per:20,label:'틀린 문제 다시 풀기'})}
 
 function drawPlay(){
   app.innerHTML=`<section class="play">
@@ -586,13 +619,16 @@ function pinAsk(){
   d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   $('#pf').onsubmit=e=>{e.preventDefault();if($('#pin').value===TEACHER_PIN){close();teacher()}else{$('#perr').textContent='비밀번호가 틀렸어요.';$('#pin').select()}};
 }
-let TV={rows:null,tab:'total',cls:'전체'};
+let TV={rows:null,tab:'total',cls:'전체',view:'rank',qs:0};
 function fmtT(t){const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function teacher(){
   stopTimer();setView('teacher');
-  app.innerHTML=`<section class="panel tv"><div class="row sb"><h2>🏆 ${esc(G.title)} 랭킹</h2><div class="row"><button class="ghost sm" id="tr">↻ 새로고침</button><button class="ghost sm" id="tx">나가기</button></div></div>
+  app.innerHTML=`<section class="panel tv"><div class="row sb"><h2>👩‍🏫 ${esc(G.title)}</h2><div class="row"><button class="ghost sm" id="tr">↻ 새로고침</button><button class="ghost sm" id="tx">나가기</button></div></div>
+    <div class="seg" role="tablist"><button role="tab" data-v="rank" class="${TV.view==='rank'?'on':''}">🏆 랭킹</button><button role="tab" data-v="q" class="${TV.view==='q'?'on':''}">✏️ 문제 관리</button></div>
     <div id="tbody"><p class="meta">불러오는 중…</p></div></section>`;
-  $('#tx').onclick=()=>{TV.rows=null;title()};$('#tr').onclick=()=>{TV.rows=null;teacher()};
+  $('#tx').onclick=()=>{TV.rows=null;title()};$('#tr').onclick=()=>{TV.rows=null;if(TV.view==='q')loadOv().then(()=>teacher());else teacher()};
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{TV.view=b.dataset.v;teacher()});
+  if(TV.view==='q'){qManager();return}
   if(!RANK_URL){$('#tbody').innerHTML='<p class="meta">아직 점수를 모을 구글 시트가 연결되지 않았어요.</p>';return}
   if(TV.rows){drawRank();return}
   fetch(RANK_URL+'?pin='+encodeURIComponent(TEACHER_PIN)+'&game='+encodeURIComponent(G.id)+'&title='+encodeURIComponent(G.title)+'&t='+Date.now())
@@ -631,6 +667,74 @@ function drawRank(){
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TV.tab=b.dataset.k;drawRank()});
 }
 
+/* ---------- 선생님이 고친 문제 불러오기 ---------- */
+function loadOv(){
+  if(!RANK_URL)return Promise.resolve(false);
+  return fetch(RANK_URL+'?action=qget&game='+encodeURIComponent(G.id)+'&t='+Date.now()).then(r=>r.json()).then(j=>{
+    if(!j.ok)return false;const o={};(j.items||[]).forEach(it=>{if(it&&it.id)o[it.id]=it});
+    OV=o;try{localStorage.setItem(OVKEY,JSON.stringify(OV))}catch(e){}
+    if(!R||R.done)applyOv();return true}).catch(()=>false);
+}
+function saveOv(){
+  const items=Object.values(OV).filter(v=>v.hide||v.q!=null);
+  try{localStorage.setItem(OVKEY,JSON.stringify(OV))}catch(e){}applyOv();
+  return fetch(RANK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:'qsave',pin:TEACHER_PIN,game:G.id,items})})
+    .then(()=>new Promise(r=>setTimeout(r,800))).then(loadOv)
+    .then(()=>{const now=JSON.stringify(Object.values(OV).filter(v=>v.hide||v.q!=null).map(v=>v.id).sort());
+      return now===JSON.stringify(items.map(v=>v.id).sort())}).catch(()=>false);
+}
+
+/* ---------- 선생님: 문제 관리 ---------- */
+function qManager(){
+  const b=$('#tbody');
+  if(!RANK_URL){b.innerHTML='<p class="meta">구글 시트가 연결되어 있어야 문제를 고칠 수 있어요.</p>';return}
+  const st=TV.qs,list=ORIG.filter(o=>o.s===st);
+  const live=n=>ORIG.filter(o=>o.s===n&&!(OV[o.id]&&OV[o.id].hide)).length;
+  const changed=Object.values(OV).filter(v=>v.hide||v.q!=null).length;
+  b.innerHTML=`<p class="meta">고치거나 숨긴 문제는 학생 화면에 바로 적용돼요. 지금 바뀐 문제 <b>${changed}</b>개 · 모두 구글 시트 '문제 수정' 탭에 저장돼요.</p>
+    <div class="tabs">${G.stages.map((s,i)=>`<button class="tab ${i===st?'on':''}" data-i="${i}">${esc(s.icon)} ${i+1}. ${esc(s.name)}</button>`).join('')}</div>
+    <p class="meta">이 스테이지 문제 ${list.length}개 중 <b>${live(st)}</b>개 사용 중 (최소 3개는 남겨야 해요)</p>
+    <ol class="qlist">${list.map(o=>{const v=OV[o.id]||{},q=QMAP[o.id]||{...o,...(v.q!=null?{q:v.q,e:v.e,a:v.a,o:o.ox?o.o:(v.o||o.o)}:{})};
+      const ans=o.ox?(q.a?'X':'O'):q.o[q.a];
+      return `<li class="qi ${v.hide?'hid':''}"><div class="qh"><span class="qno">${o.no}</span>
+        ${v.hide?'<span class="badge off">숨김</span>':v.q!=null?'<span class="badge ed">고침</span>':''}${o.ox?'<span class="badge">OX</span>':''}</div>
+        <p class="qq">${esc(q.q)}</p><p class="qa">정답: <b>${esc(ans)}</b></p>
+        <div class="row"><button class="ghost sm" data-ed="${o.id}">✏️ 고치기</button>
+        <button class="ghost sm" data-hd="${o.id}">${v.hide?'↩ 다시 쓰기':'🙈 숨기기'}</button>
+        ${v.q!=null?`<button class="ghost sm" data-rs="${o.id}">원래대로</button>`:''}</div></li>`}).join('')}</ol>
+    <p class="err" id="qerr" role="alert"></p>`;
+  b.querySelectorAll('.tab').forEach(x=>x.onclick=()=>{TV.qs=+x.dataset.i;qManager()});
+  const after=ok=>{qManager();const e=$('#qerr');if(e)e.textContent=ok?'':'저장을 확인하지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 확인해 주세요.'};
+  const busy=t=>{const e=$('#qerr');if(e){e.style.color='var(--mute)';e.textContent=t}};
+  b.querySelectorAll('[data-hd]').forEach(x=>x.onclick=()=>{const id=x.dataset.hd,v=OV[id]||{id,no:ORIG.find(o=>o.id===id).no};
+    if(!v.hide&&live(st)<=3){const e=$('#qerr');e.style.color='';e.textContent='이 스테이지에는 문제가 3개 이상 남아 있어야 해서 더 숨길 수 없어요.';return}
+    v.hide=!v.hide;OV[id]=v;if(!v.hide&&v.q==null)delete OV[id];busy('저장하는 중…');saveOv().then(after)});
+  b.querySelectorAll('[data-rs]').forEach(x=>x.onclick=()=>{if(!confirm('이 문제를 처음 만든 내용으로 되돌릴까요?'))return;
+    const id=x.dataset.rs,v=OV[id];delete v.q;delete v.o;delete v.a;delete v.e;if(!v.hide)delete OV[id];busy('저장하는 중…');saveOv().then(after)});
+  b.querySelectorAll('[data-ed]').forEach(x=>x.onclick=()=>qEdit(x.dataset.ed));
+}
+function qEdit(id){
+  const o=ORIG.find(q=>q.id===id),v=OV[id]||{},cur=v.q!=null?{q:v.q,e:v.e,a:v.a,o:o.ox?o.o:(v.o||o.o)}:{q:o.q,e:o.e,a:o.a,o:o.o};
+  const d=document.createElement('div');d.className='modal';
+  d.innerHTML=`<form class="mbox qe" id="qef"><h3>${o.no}번 문제 고치기</h3>
+    <label>문제<textarea id="eq" rows="3" maxlength="400" required>${esc(cur.q)}</textarea></label>
+    ${o.ox?`<fieldset><legend>정답</legend><label class="rd"><input type="radio" name="ea" value="0" ${cur.a===0?'checked':''}> O</label><label class="rd"><input type="radio" name="ea" value="1" ${cur.a===1?'checked':''}> X</label></fieldset>`
+      :`<fieldset><legend>보기 (정답에 ● 표시)</legend>${cur.o.map((t,i)=>`<label class="opt-e"><input type="radio" name="ea" value="${i}" ${i===cur.a?'checked':''} aria-label="${i+1}번을 정답으로"><input class="eo" value="${esc(t)}" maxlength="120" required aria-label="${i+1}번 보기"></label>`).join('')}</fieldset>`}
+    <label>해설<textarea id="ee" rows="3" maxlength="600">${esc(cur.e)}</textarea></label>
+    <div class="row c"><button type="button" class="ghost" id="ec">취소</button><button class="btn">저장</button></div></form>`;
+  document.body.appendChild(d);const close=()=>d.remove();$('#ec').onclick=close;
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('#eq').focus();
+  $('#qef').onsubmit=e=>{e.preventDefault();
+    const q=$('#eq').value.trim(),ee=$('#ee').value.trim(),a=+(d.querySelector('input[name=ea]:checked')||{}).value;
+    const opts=o.ox?null:[...d.querySelectorAll('.eo')].map(x=>x.value.trim());
+    if(!q||(opts&&opts.some(t=>!t))||isNaN(a)){alert('문제와 보기를 모두 채우고 정답을 골라 주세요.');return}
+    OV[id]={...(OV[id]||{}),id,no:o.no,q,e:ee,a,...(opts?{o:opts}:{})};close();
+    const er=$('#qerr');if(er){er.style.color='var(--mute)';er.textContent='저장하는 중…'}
+    saveOv().then(ok=>{qManager();const e2=$('#qerr');if(e2)e2.textContent=ok?'':'저장을 확인하지 못했어요. 새로고침을 눌러 확인해 주세요.'})};
+}
+
+loadOv();
 flushQueue();
 title();
 })();
