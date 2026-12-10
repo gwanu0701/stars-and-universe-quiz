@@ -177,6 +177,55 @@ body[data-view=teacher] #hero{display:none}
 .qe .opt-e .eo{flex:1}
 .qe input[type=radio]{width:20px;height:20px;accent-color:var(--acc)}
 .qe .rd{display:inline-flex;gap:6px;align-items:center;font-size:20px;margin-right:18px}
+/* ---------- 전투 무대 ---------- */
+body[data-view=play] #hero{display:none}
+.arena{position:relative;height:clamp(150px,26vw,200px);border-radius:22px;border:1px solid var(--line);overflow:hidden;margin-bottom:12px;
+  background:radial-gradient(500px 160px at 50% 120%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),linear-gradient(180deg,var(--bg2),var(--card));
+  display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(18px,8vw,90px) 18px}
+.arena::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.ftr{position:relative;z-index:1}
+.av{display:inline-block;font-size:clamp(52px,11vw,84px);line-height:1;filter:drop-shadow(0 6px 6px #0008)}
+.foe .av{animation:idle 1.6s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-6px)}}
+.hpw{position:absolute;top:12px;right:16px;width:clamp(150px,40%,280px);z-index:2;text-align:right}
+.fn{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp{height:12px;border-radius:99px;background:#0007;border:1px solid var(--line);overflow:hidden}
+.hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ffb84d);transition:width .4s ease-out}
+.me.dash .av{animation:dash .48s ease-in-out}
+@keyframes dash{40%{transform:translateX(var(--dx,200px)) rotate(12deg)}55%{transform:translateX(var(--dx,200px)) rotate(-8deg)}100%{transform:none}}
+.slash{position:absolute;z-index:3;width:clamp(120px,22vw,180px);height:9px;border-radius:99px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,#fff 40%,#fff 60%,transparent);box-shadow:0 0 16px #fff,0 0 30px var(--acc);
+  animation:slash .36s ease-out forwards}
+@keyframes slash{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scaleX(.1)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scaleX(1.5)}}
+.foe.hit .av{animation:fhit .45s}
+@keyframes fhit{0%{filter:brightness(4)}20%{transform:translateX(12px)}40%{transform:translateX(-9px)}60%{transform:translateX(5px);filter:brightness(1.6)}100%{filter:none}}
+.dmg{position:absolute;z-index:4;font-weight:900;font-size:clamp(24px,4.5vw,34px);color:#ffd23f;white-space:nowrap;pointer-events:none;
+  text-shadow:0 2px 0 #000,0 0 12px #ff8a00;animation:dmg 1s ease-out forwards}
+.dmg.crit{color:#ff5470;font-size:clamp(30px,6vw,44px);text-shadow:0 2px 0 #000,0 0 16px #ff2050}
+.dmg.tag2{font-size:15px;color:#fff;animation-duration:1s;margin-top:-28px;text-shadow:0 0 10px #ff2050}
+.dmg.ouch{color:#ff5470}
+@keyframes dmg{0%{transform:translate(-50%,0) scale(.5);opacity:0}15%{transform:translate(-50%,-14px) scale(1.25);opacity:1}100%{transform:translate(-50%,-56px) scale(1);opacity:0}}
+.foe.lunge .av{animation:lunge .5s ease-in-out}
+@keyframes lunge{40%{transform:translateX(calc(var(--dx,200px) * -1)) scale(1.15)}100%{transform:none}}
+.me.hurt .av{animation:mhurt .52s}
+@keyframes mhurt{0%,100%{filter:none}20%{transform:translateX(-12px) rotate(-8deg);filter:sepia(1) saturate(8) hue-rotate(-40deg) brightness(.9)}60%{transform:translateX(6px)}}
+.arena.quake{animation:shake .42s}
+.redflash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#ff1e3c22 20%,#ff1e3caa)}
+.redflash.on{animation:rf .52s ease-out}
+@keyframes rf{0%{opacity:1}30%{opacity:.35}45%{opacity:.85}100%{opacity:0}}
+.foe.ko .av{animation:ko 1s ease-in forwards}
+@keyframes ko{0%{filter:brightness(4)}25%{transform:scale(1.25) rotate(-12deg)}100%{transform:translateY(40px) scale(.15) rotate(260deg);opacity:0}}
+.foe.spawn .av{animation:spawn .4s ease-out}
+@keyframes spawn{from{transform:scale(0) rotate(-90deg);opacity:0}}
+.me.win .av{animation:jump .45s ease-out 2}
+@keyframes jump{50%{transform:translateY(-22px)}}
+.me.down .av{transition:transform .7s,filter .7s;transform:rotate(-90deg) translate(-10px,6px);filter:grayscale(1) brightness(.7)}
+.banner{position:absolute;z-index:5;left:50%;top:46%;font-size:clamp(34px,8vw,60px);font-weight:900;color:#ffd23f;white-space:nowrap;
+  text-shadow:0 3px 0 #000,0 0 24px #ff8a00;animation:ban 1.4s ease-out forwards}
+.banner.lose{color:#aab;text-shadow:0 3px 0 #000}
+@keyframes ban{0%{transform:translate(-50%,-50%) scale(2.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
+.sheetbtn{text-decoration:none;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.arena *,.redflash{animation-duration:.01ms!important}}
 
 #space #rocket{transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
 #space .flame{transform-origin:0 0;animation:fl .18s infinite alternate}
@@ -221,7 +270,7 @@ id:'stars-and-universe',
 kicker:'중2 과학 Ⅷ. 별과 우주 · 퀴즈 어드벤처',
 title:'우주 탐사 대작전',
 story:'탐사선을 타고 지구를 떠나 먼 우주로! 문제를 맞힐 때마다 탐사선이 앞으로 나아가요. 일곱 개의 관문을 통과해 은하 너머까지 날아가 보세요.',
-bossIcon:'☄️',bossName:'소행성 폭풍 돌파',
+heroIcon:'🧑‍🚀',foes:['👽','🛸','🌑','🦑','👾','🐙','🪐','🤖'],bossIcon:'☄️',bossName:'소행성 폭풍 돌파',
 failText:'연료 고갈! 하트가 모두 사라졌어요',clearText:'관문 통과!',perfectText:'완벽한 항해예요!',
 stages:[{icon:'🔭',name:'별까지의 거리'},{icon:'✨',name:'별의 밝기와 등급'},{icon:'🌡️',name:'별의 색과 표면 온도'},{icon:'🌌',name:'우리은하의 구조'},
   {icon:'☁️',name:'우리은하의 구성 천체'},{icon:'🎈',name:'팽창하는 우주'},{icon:'🚀',name:'우주 탐사'}],
@@ -330,6 +379,7 @@ P.queue=P.queue||[];
 const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};saveP();
 const RANK_URL='https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec'.indexOf('%%')===0?'':'https://script.google.com/macros/s/AKfycby1mb0J-wWgo970XoUAQksk5mhvNdnO1A1yAiDU5WWYbh-0hLSudTaB7Q39aGhJ4BIxlQ/exec';
 const TEACHER_PIN='1204';
+const SHEET_URL='%%SHEET_URL%%'.indexOf('%%')===0?'':'%%SHEET_URL%%';
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* 문제마다 원래 문장으로 만든 고유 번호(id): 원본 순서가 바뀌어도 선생님이 고친 내용이 그 문제에 붙어 있다 */
 const hid=t=>{let h=5381;for(const c of t)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
@@ -358,7 +408,8 @@ function tone(fs,d=.1,type='triangle',gain=.07){
 }
 const sfx={ok:c=>tone([660,880,1100+Math.min(c,8)*60],.07),no:()=>tone([240,170],.13,'sawtooth',.045),
   win:()=>tone([523,659,784,1047,1319],.11),lose:()=>tone([392,330,262,196],.17),click:()=>tone([520],.04,'triangle',.035),
-  warn:()=>tone([900],.04,'square',.02)};
+  warn:()=>tone([900],.04,'square',.02),slash:()=>tone([1800,900,450],.035,'sawtooth',.035),
+  hit:()=>tone([140,90],.09,'square',.06),ko:()=>tone([200,300,450,700,1000],.07,'square',.04)};
 
 /* ---------- 공통 ---------- */
 const hero=r=>{try{G.hero&&G.hero(r)}catch(e){}};
@@ -457,6 +508,8 @@ function prep(q){if(q.ox)return{...q,oo:q.o,aa:q.a};const ord=shuf(q.o.map((_,i)
 function begin(mode,list,opt){
   R={mode,list:list.map(prep),idx:0,hearts:opt.hearts,maxH:opt.hearts,score:0,combo:0,maxCombo:0,res:[],per:opt.per,
      left:opt.per||opt.total,total:opt.total,stage:opt.stage,label:opt.label,answered:false,done:false,start:Date.now()};
+  R.foe=mode==='rush'?newFoe(0):{icon:mode==='boss'?G.bossIcon:FOES[(opt.stage||0)%FOES.length],name:mode==='boss'?G.bossName:mode==='retry'?'복습 몬스터':G.stages[opt.stage].name+' 몬스터',max:R.list.length*260};
+  R.foe.hp=R.foe.max;R.kills=0;
   setView('play');drawPlay();ask();if(mode==='rush')startTimer();
 }
 function startStage(s){begin('stage',shuf(QS.filter(q=>q.s===s)).slice(0,7),{hearts:3,per:20,stage:s,label:G.stages[s].name})}
@@ -466,6 +519,11 @@ function startRetry(ids){begin('retry',shuf(ids.map(i=>QMAP[i]).filter(Boolean))
 
 function drawPlay(){
   app.innerHTML=`<section class="play">
+    <div class="arena" id="arena" aria-hidden="true">
+      <div class="hpw"><span class="fn" id="fname"></span><div class="hp"><i id="hpf"></i></div></div>
+      <div class="ftr me" id="me"><span class="av">${esc(G.heroIcon||'🦸')}</span></div>
+      <div class="ftr foe" id="foe"><span class="av" id="foeav"></span></div>
+    </div>
     <div class="hud">
       <div class="hearts" id="hearts" aria-label="남은 하트"></div>
       <div class="sc"><small>SCORE</small><b id="score">0</b></div>
@@ -483,6 +541,53 @@ function drawPlay(){
   $('#quit').onclick=()=>{sfx.click();stopTimer();R.mode==='rush'||R.mode==='boss'?title():(R.mode==='retry'?title():map())};
   $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i)});
 }
+/* ---------- 전투 연출 ---------- */
+const FOES=G.foes||['👻','👹','🐲','🦂','🤖','🐙','👺','🦇','🧟','🕷️'];
+function newFoe(k){return{icon:FOES[k%FOES.length],name:'몬스터 '+(k+1)+'호',max:600,hp:600}}
+let flashEl=null;
+function drawFoe(){
+  const f=R.foe,av=$('#foeav');if(!av)return;av.textContent=f.icon;
+  $('#fname').textContent=f.name+(R.mode==='rush'?` · 처치 ${R.kills}`:'');
+  $('#hpf').style.width=Math.max(0,f.hp/f.max*100)+'%';
+}
+function fx(el,cls,ms){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);if(ms)setTimeout(()=>el.classList.remove(cls),ms)}
+function floatText(txt,cls,target){
+  const a=$('#arena'),t=$(target);if(!a||!t)return;const ar=a.getBoundingClientRect(),r=t.getBoundingClientRect();
+  const d=document.createElement('span');d.className='dmg '+(cls||'');d.textContent=txt;
+  d.style.left=(r.left-ar.left+r.width/2)+'px';d.style.top=(r.top-ar.top)+'px';a.appendChild(d);setTimeout(()=>d.remove(),1000);
+}
+function dist(){const a=$('#me'),b=$('#foe');if(!a||!b)return 200;return b.getBoundingClientRect().left-a.getBoundingClientRect().left-40}
+function attack(gain,crit,lastBlow){
+  const me=$('#me'),foe=$('#foe'),a=$('#arena');if(!a)return;
+  const f=R.foe;f.hp=Math.max(lastBlow||R.mode==='rush'?0:f.max*.06,f.hp-gain);
+  if(reduced){drawFoe();floatText('-'+gain,crit?'crit':'','#foe');return}
+  me.style.setProperty('--dx',dist()+'px');fx(me,'dash',480);sfx.slash();
+  setTimeout(()=>{
+    const fr=foe.getBoundingClientRect(),ar=a.getBoundingClientRect();
+    [crit?[-35,35]:[-35]][0].forEach((deg,k)=>{const sl=document.createElement('i');sl.className='slash';
+      sl.style.left=(fr.left-ar.left+fr.width/2)+'px';sl.style.top=(fr.top-ar.top+fr.height/2)+'px';sl.style.setProperty('--r',deg+'deg');
+      sl.style.animationDelay=k*90+'ms';a.appendChild(sl);setTimeout(()=>sl.remove(),600)});
+    fx(foe,'hit',450);floatText('-'+gain,crit?'crit':'','#foe');if(crit)floatText('CRITICAL!','tag2','#foe');
+    drawFoe();
+    if(f.hp<=0){if(R.mode==='rush'){R.kills++;sfx.ko();fx(foe,'ko');setTimeout(()=>{R.foe=newFoe(R.kills);foe.classList.remove('ko');fx(foe,'spawn',400);drawFoe()},650)}else koFoe()}
+  },170);
+}
+function hurt(timeout){
+  const me=$('#me'),foe=$('#foe'),a=$('#arena');if(!a)return;
+  if(!flashEl){flashEl=document.createElement('div');flashEl.className='redflash';document.body.appendChild(flashEl)}
+  if(reduced){fx(flashEl,'on',500);return}
+  foe.style.setProperty('--dx',dist()+'px');fx(foe,'lunge',500);
+  setTimeout(()=>{sfx.hit();fx(flashEl,'on',520);fx(me,'hurt',520);fx(a,'quake',420);floatText(R.mode==='rush'?'MISS':timeout?'⏰ -♥':'-♥','ouch','#me')},200);
+}
+function banner(txt,cls){const a=$('#arena');if(!a)return;const b=document.createElement('div');b.className='banner '+(cls||'');b.textContent=txt;a.appendChild(b)}
+function koFoe(){const foe=$('#foe'),me=$('#me');if(!foe||foe.classList.contains('ko'))return;R.foe.hp=0;drawFoe();sfx.ko();fx(foe,'ko');setTimeout(()=>{fx(me,'win');banner('K.O.!')},350)}
+function arenaEnd(cleared){
+  if(!$('#arena'))return 0;
+  if(R.mode==='rush'){banner('TIME UP!','');return reduced?300:1100}
+  if(cleared){const was=$('#foe').classList.contains('ko');koFoe();return reduced?300:was?900:1500}
+  $('#me').classList.add('down');banner('패배…','lose');return reduced?300:1400;
+}
+
 function hud(){
   const h=$('#hearts');
   if(R.mode==='rush')h.innerHTML='<span class="rushlbl">⏱ 타임어택</span>';
@@ -504,7 +609,7 @@ function ask(){
   $('#qt').textContent=q.q;
   const o=$('#opts');o.className='opts'+(q.ox?' ox':'');
   o.innerHTML=q.oo.map((t,i)=>`<button class="opt ${q.ox?(i?'x':'o'):''}" data-i="${i}">${q.ox?(i?'✕':'◯'):`<span class="n">${i+1}</span><span class="t">${esc(t)}</span>`}</button>`).join('');
-  $('#fb').innerHTML='';hud();
+  $('#fb').innerHTML='';hud();if(R.idx===0)drawFoe();
   if(R.mode!=='rush'){R.left=R.per;startTimer()}
   const qc=$('#qcard');qc.classList.remove('in');void qc.offsetWidth;qc.classList.add('in');
 }
@@ -526,8 +631,9 @@ function answer(i){
   let gain=0;
   if(ok){R.combo++;R.maxCombo=Math.max(R.maxCombo,R.combo);
     const tb=R.mode==='rush'?Math.max(0,Math.round((6-secs)*10)):Math.max(0,Math.round(R.left*5));
-    gain=100+Math.min(R.combo-1,10)*20+tb;R.score+=gain;sfx.ok(R.combo);burst();popup('+'+gain)}
-  else{R.combo=0;if(R.mode!=='rush')R.hearts--;sfx.no();shake()}
+    gain=100+Math.min(R.combo-1,10)*20+tb;R.score+=gain;sfx.ok(R.combo);burst();popup('+'+gain);
+    attack(gain,R.combo>=5,R.mode!=='rush'&&R.idx>=R.list.length-1)}
+  else{R.combo=0;if(R.mode!=='rush')R.hearts--;sfx.no();shake();hurt(i<0)}
   R.res[R.idx]={q,ok,pick:i};react(ok);
   [...$('#opts').children].forEach((b,j)=>{b.disabled=true;if(j===q.aa)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
   hud();
@@ -557,6 +663,12 @@ function shake(){const c=$('#qcard');if(!c||reduced)return;c.classList.remove('s
 
 /* ---------- 결과 ---------- */
 function finish(){
+  if(R.ending)return;R.ending=true;stopTimer();R.done=true;
+  const nb=$('#next');if(nb)nb.disabled=true;
+  setTimeout(showResult,arenaEnd(R.mode==='rush'||R.hearts>0));
+}
+function showResult(){
+  if(document.body.dataset.view!=='play')return;
   stopTimer();R.done=true;
   const done=R.res.filter(Boolean),ok=done.filter(r=>r.ok).length,acc=done.length?ok/done.length:0;
   const cleared=R.mode==='rush'||R.hearts>0;
@@ -623,7 +735,7 @@ let TV={rows:null,tab:'total',cls:'전체',view:'rank',qs:0};
 function fmtT(t){const d=new Date(t);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function teacher(){
   stopTimer();setView('teacher');
-  app.innerHTML=`<section class="panel tv"><div class="row sb"><h2>👩‍🏫 ${esc(G.title)}</h2><div class="row"><button class="ghost sm" id="tr">↻ 새로고침</button><button class="ghost sm" id="tx">나가기</button></div></div>
+  app.innerHTML=`<section class="panel tv"><div class="row sb"><h2>👩‍🏫 ${esc(G.title)}</h2><div class="row">${SHEET_URL?`<a class="ghost sm sheetbtn" href="${esc(SHEET_URL)}" target="_blank" rel="noopener">📊 구글 시트 열기</a>`:''}<button class="ghost sm" id="tr">↻ 새로고침</button><button class="ghost sm" id="tx">나가기</button></div></div>
     <div class="seg" role="tablist"><button role="tab" data-v="rank" class="${TV.view==='rank'?'on':''}">🏆 랭킹</button><button role="tab" data-v="q" class="${TV.view==='q'?'on':''}">✏️ 문제 관리</button></div>
     <div id="tbody"><p class="meta">불러오는 중…</p></div></section>`;
   $('#tx').onclick=()=>{TV.rows=null;title()};$('#tr').onclick=()=>{TV.rows=null;if(TV.view==='q')loadOv().then(()=>teacher());else teacher()};
